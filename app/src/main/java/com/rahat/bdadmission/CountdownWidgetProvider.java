@@ -22,6 +22,10 @@ import android.graphics.Shader;
 import android.widget.RemoteViews;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -32,6 +36,7 @@ import java.util.TimeZone;
 public class CountdownWidgetProvider extends AppWidgetProvider {
 
     private static final String ACTION_REFRESH = "com.rahat.bdadmission.ACTION_REFRESH";
+    private static boolean imageDownloadInProgress = false;
     private static final TimeZone DHAKA = TimeZone.getTimeZone("Asia/Dhaka");
 
     private static final char[] BN_DIGITS = {'০','১','২','৩','৪','৫','৬','৭','৮','৯'};
@@ -78,6 +83,8 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
         int colorFrom = safeColor(themeFrom, 0xFF1e3a5f);
         int colorTo = safeColor(themeTo, 0xFF0f172a);
 
+        ensureWidgetImages(context, prefs);
+
         File campusFile = new File(context.getFilesDir(), MainActivity.CAMPUS_BG_FILE_NAME);
         Bitmap campusBitmap = campusFile.exists() ? BitmapFactory.decodeFile(campusFile.getAbsolutePath()) : null;
 
@@ -85,15 +92,10 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
         views.setImageViewBitmap(R.id.widget_bg, bg);
 
         File logoFile = new File(context.getFilesDir(), MainActivity.LOGO_FILE_NAME);
-        if (logoFile.exists()) {
-            Bitmap logo = BitmapFactory.decodeFile(logoFile.getAbsolutePath());
-            if (logo != null) {
-                views.setImageViewBitmap(R.id.widget_logo, logo);
-                views.setViewVisibility(R.id.widget_logo, android.view.View.VISIBLE);
-            }
-        } else {
-            views.setViewVisibility(R.id.widget_logo, android.view.View.GONE);
-        }
+        Bitmap logo = logoFile.exists() ? BitmapFactory.decodeFile(logoFile.getAbsolutePath()) : null;
+        if (logo == null) logo = createLogoPlaceholderBitmap();
+        views.setImageViewBitmap(R.id.widget_logo, logo);
+        views.setViewVisibility(R.id.widget_logo, android.view.View.VISIBLE);
 
         if (uniName == null || unitName == null || examDateIso == null) {
             views.setTextViewText(R.id.widget_uni_name, "ভর্তি কাউন্টডাউন");
@@ -182,6 +184,87 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
         manager.updateAppWidget(widgetId, views);
     }
 
+    private void ensureWidgetImages(final Context context, SharedPreferences prefs) {
+        File logoFile = new File(context.getFilesDir(), MainActivity.LOGO_FILE_NAME);
+        File campusFile = new File(context.getFilesDir(), MainActivity.CAMPUS_BG_FILE_NAME);
+        final String logoUrl = resolveAssetUrl(prefs.getString("logo_url", ""));
+        final String campusUrl = resolveAssetUrl(prefs.getString("campus_url", ""));
+        boolean needLogo = !logoFile.exists() && !logoUrl.isEmpty();
+        boolean needCampus = !campusFile.exists() && !campusUrl.isEmpty();
+        if (!needLogo && !needCampus) return;
+        synchronized (CountdownWidgetProvider.class) {
+            if (imageDownloadInProgress) return;
+            imageDownloadInProgress = true;
+        }
+        final Context appContext = context.getApplicationContext();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (needLogo) downloadImage(appContext, logoUrl, MainActivity.LOGO_FILE_NAME);
+                    if (needCampus) downloadImage(appContext, campusUrl, MainActivity.CAMPUS_BG_FILE_NAME);
+                } finally {
+                    synchronized (CountdownWidgetProvider.class) {
+                        imageDownloadInProgress = false;
+                    }
+                    Intent refresh = new Intent(appContext, CountdownWidgetProvider.class);
+                    refresh.setAction(ACTION_REFRESH);
+                    appContext.sendBroadcast(refresh);
+                }
+            }
+        }).start();
+    }
+
+    private void downloadImage(Context context, String fileUrl, String fileName) {
+        try {
+            URL url = new URL(fileUrl);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(8000);
+            conn.setRequestProperty("User-Agent", "BDAdmission Android");
+            InputStream in = conn.getInputStream();
+            Bitmap bitmap = BitmapFactory.decodeStream(in);
+            in.close();
+            if (bitmap != null) {
+                File outFile = new File(context.getFilesDir(), fileName);
+                FileOutputStream out = new FileOutputStream(outFile);
+                Bitmap.CompressFormat format = fileName.endsWith(".png")
+                    ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG;
+                bitmap.compress(format, 90, out);
+                out.close();
+            }
+        } catch (Exception e) {
+        }
+    }
+
+    private String resolveAssetUrl(String raw) {
+        if (raw == null) return "";
+        String url = raw.trim();
+        if (url.isEmpty()) return "";
+        if (url.startsWith("http://") || url.startsWith("https://")) return url;
+        if (url.startsWith("file:///android_asset/")) {
+            return "https://bd-admission.vercel.app/" + url.substring("file:///android_asset/".length());
+        }
+        if (url.startsWith("/")) return "https://bd-admission.vercel.app" + url;
+        return "https://bd-admission.vercel.app/" + url;
+    }
+
+    private Bitmap createLogoPlaceholderBitmap() {
+        int size = 96;
+        Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bg.setShader(new LinearGradient(0, 0, size, size, 0xFF3B82F6, 0xFF1E3A5F, Shader.TileMode.CLAMP));
+        canvas.drawRoundRect(new RectF(0, 0, size, size), 22f, 22f, bg);
+        Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+        text.setColor(Color.WHITE);
+        text.setTextSize(34f);
+        text.setTextAlign(Paint.Align.CENTER);
+        text.setFakeBoldText(true);
+        canvas.drawText("BD", size / 2f, size / 2f + 12f, text);
+        return bitmap;
+    }
+
     private int pendingIntentImmutableFlag() {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             return PendingIntent.FLAG_IMMUTABLE;
@@ -214,26 +297,36 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
             Bitmap cropped = centerCrop(campusBitmap, widthPx, heightPx);
             Paint imagePaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
             ColorMatrix saturation = new ColorMatrix();
-            saturation.setSaturation(0.45f);
+            saturation.setSaturation(0.85f);
             ColorMatrix brightness = new ColorMatrix(new float[]{
-                0.6f, 0, 0, 0, 0,
-                0, 0.6f, 0, 0, 0,
-                0, 0, 0.6f, 0, 0,
+                0.82f, 0, 0, 0, 0,
+                0, 0.82f, 0, 0, 0,
+                0, 0, 0.82f, 0, 0,
                 0, 0, 0, 1, 0
             });
             saturation.postConcat(brightness);
             imagePaint.setColorFilter(new ColorMatrixColorFilter(saturation));
-            imagePaint.setAlpha(190);
+            imagePaint.setAlpha(255);
             canvas.drawBitmap(cropped, 0, 0, imagePaint);
         }
 
         Paint gradientPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        int fadedFrom = (campusBitmap != null) ? (colorFrom & 0x00FFFFFF) | 0xB0000000 : colorFrom;
-        int fadedTo = (campusBitmap != null) ? (colorTo & 0x00FFFFFF) | 0xB0000000 : colorTo;
+        int fadedFrom = (campusBitmap != null) ? (colorFrom & 0x00FFFFFF) | 0x73000000 : colorFrom;
+        int fadedTo = (campusBitmap != null) ? (colorTo & 0x00FFFFFF) | 0x8C000000 : colorTo;
         LinearGradient gradient = new LinearGradient(
             0, 0, widthPx, heightPx, fadedFrom, fadedTo, Shader.TileMode.CLAMP);
         gradientPaint.setShader(gradient);
         canvas.drawRect(rect, gradientPaint);
+
+        Paint glossPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        glossPaint.setShader(new LinearGradient(0, 0, 0, heightPx / 2f, 0x2EFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        canvas.drawRect(rect, glossPaint);
+
+        Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        borderPaint.setStyle(Paint.Style.STROKE);
+        borderPaint.setStrokeWidth(3f);
+        borderPaint.setColor(0x55FFFFFF);
+        canvas.drawRoundRect(new RectF(1.5f, 1.5f, widthPx - 1.5f, heightPx - 1.5f), cornerRadiusPx, cornerRadiusPx, borderPaint);
 
         return bitmap;
     }
