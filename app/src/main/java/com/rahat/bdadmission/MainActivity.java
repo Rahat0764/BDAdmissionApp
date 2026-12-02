@@ -81,6 +81,17 @@ public class MainActivity extends Activity {
     private static final String OLD_PACKAGE_NAME = "com.rahat.bdadmission";
     private long updateDownloadId = -1;
     private BroadcastReceiver updateDownloadReceiver;
+    private Dialog updateDialog;
+    private ProgressBar updateProgressBar;
+    private TextView updateStatusView;
+    private Button updateActionButton;
+    private Button updateLaterButton;
+    private String pendingApkUrl = "";
+    private String pendingVersionName = "";
+    private boolean updateReadyToInstall = false;
+    private boolean awaitingInstallPermission = false;
+    private final Handler progressHandler = new Handler(Looper.getMainLooper());
+    private Runnable progressRunnable;
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
@@ -279,13 +290,225 @@ public class MainActivity extends Activity {
     private void showUpdateDialog(final String versionName, String changelog, final String apkUrl) {
         String message = changelog.replace("\\n", "\n");
         if (message.trim().isEmpty()) message = "A new version is available with improvements and fixes.";
-        String pill = versionName.isEmpty() ? "New version" : "v" + versionName;
-        showGlassDialog("Update available", pill, renderMarkdown(message), "Update", new Runnable() {
+        pendingApkUrl = apkUrl;
+        pendingVersionName = versionName;
+        updateReadyToInstall = false;
+        awaitingInstallPermission = false;
+
+        updateDialog = new Dialog(this);
+        updateDialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable cardBg = new GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            new int[]{Color.parseColor("#F21E3A5F"), Color.parseColor("#E60F172A")});
+        cardBg.setCornerRadius(dp(24));
+        cardBg.setStroke(dp(1), Color.parseColor("#55FFFFFF"));
+        card.setBackground(cardBg);
+        card.setPadding(dp(22), dp(20), dp(22), dp(18));
+
+        TextView titleView = new TextView(this);
+        titleView.setText("Update available");
+        titleView.setTextColor(Color.WHITE);
+        titleView.setTextSize(20);
+        titleView.setTypeface(Typeface.DEFAULT_BOLD);
+        card.addView(titleView);
+
+        TextView pillView = new TextView(this);
+        pillView.setText(versionName.isEmpty() ? "New version" : "v" + versionName);
+        pillView.setTextColor(Color.parseColor("#BFDBFE"));
+        pillView.setTextSize(12);
+        pillView.setTypeface(Typeface.DEFAULT_BOLD);
+        GradientDrawable pillBg = new GradientDrawable();
+        pillBg.setCornerRadius(dp(999));
+        pillBg.setColor(Color.parseColor("#2EFFFFFF"));
+        pillBg.setStroke(dp(1), Color.parseColor("#40FFFFFF"));
+        pillView.setBackground(pillBg);
+        pillView.setPadding(dp(10), dp(4), dp(10), dp(4));
+        LinearLayout.LayoutParams pillParams = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        pillParams.topMargin = dp(8);
+        card.addView(pillView, pillParams);
+
+        ScrollView scroll = new ScrollView(this);
+        TextView bodyView = new TextView(this);
+        bodyView.setText(renderMarkdown(message));
+        bodyView.setTextColor(Color.parseColor("#E2E8F0"));
+        bodyView.setTextSize(14);
+        bodyView.setLineSpacing(0, 1.25f);
+        bodyView.setPadding(0, dp(12), 0, dp(4));
+        scroll.addView(bodyView);
+        card.addView(scroll);
+
+        updateStatusView = new TextView(this);
+        updateStatusView.setTextColor(Color.parseColor("#BFDBFE"));
+        updateStatusView.setTextSize(13);
+        updateStatusView.setPadding(0, dp(10), 0, dp(6));
+        updateStatusView.setVisibility(View.GONE);
+        card.addView(updateStatusView);
+
+        updateProgressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        updateProgressBar.setMax(100);
+        updateProgressBar.setProgress(0);
+        updateProgressBar.setVisibility(View.GONE);
+        card.addView(updateProgressBar, new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(8)));
+
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        buttons.setGravity(Gravity.END);
+        LinearLayout.LayoutParams buttonsParams = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        buttonsParams.topMargin = dp(16);
+
+        updateLaterButton = new Button(this);
+        updateLaterButton.setText("Later");
+        updateLaterButton.setTextColor(Color.parseColor("#BFDBFE"));
+        updateLaterButton.setBackgroundColor(Color.TRANSPARENT);
+        updateLaterButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                cancelUpdateDownload();
+                if (updateDialog != null) updateDialog.dismiss();
+            }
+        });
+
+        updateActionButton = new Button(this);
+        updateActionButton.setText("Update");
+        updateActionButton.setTextColor(Color.WHITE);
+        updateActionButton.setTypeface(Typeface.DEFAULT_BOLD);
+        GradientDrawable btnBg = new GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{Color.parseColor("#3B82F6"), Color.parseColor("#2563EB")});
+        btnBg.setCornerRadius(dp(999));
+        updateActionButton.setBackground(btnBg);
+        updateActionButton.setPadding(dp(18), dp(6), dp(18), dp(6));
+        updateActionButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onUpdateActionClicked();
+            }
+        });
+
+        buttons.addView(updateLaterButton);
+        buttons.addView(updateActionButton);
+        card.addView(buttons, buttonsParams);
+
+        updateDialog.setContentView(card);
+        if (updateDialog.getWindow() != null) {
+            updateDialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            updateDialog.getWindow().setLayout(
+                (int) (getResources().getDisplayMetrics().widthPixels * 0.88),
+                WindowManager.LayoutParams.WRAP_CONTENT);
+        }
+        updateDialog.show();
+    }
+
+    private void onUpdateActionClicked() {
+        if (updateReadyToInstall) {
+            installDownloadedUpdate();
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            awaitingInstallPermission = true;
+            setUpdateStatus("Allow install permission, then the download will start here.");
+            updateActionButton.setText("Allow");
+            Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
+            settingsIntent.setData(Uri.parse("package:" + getPackageName()));
+            startActivity(settingsIntent);
+            return;
+        }
+        startUpdateDownload();
+    }
+
+    private void setUpdateStatus(String text) {
+        if (updateStatusView == null) return;
+        updateStatusView.setText(text);
+        updateStatusView.setVisibility(View.VISIBLE);
+    }
+
+    private void startUpdateDownload() {
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(pendingApkUrl));
+        request.setTitle("BD Admission update");
+        request.setDescription("Downloading update");
+        request.setMimeType("application/vnd.android.package-archive");
+        request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
+        String safeVersion = pendingVersionName == null || pendingVersionName.isEmpty()
+            ? "update" : pendingVersionName.replaceAll("[^A-Za-z0-9._-]", "-");
+        request.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, "BD-Admission-" + safeVersion + ".apk");
+
+        DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        if (downloadManager == null) {
+            setUpdateStatus("Download service unavailable. Please try again.");
+            return;
+        }
+        updateDownloadId = downloadManager.enqueue(request);
+        registerUpdateDownloadReceiver();
+        if (updateProgressBar != null) {
+            updateProgressBar.setProgress(0);
+            updateProgressBar.setVisibility(View.VISIBLE);
+        }
+        setUpdateStatus("Downloading update... 0%");
+        updateActionButton.setEnabled(false);
+        updateActionButton.setText("Downloading");
+        startProgressPolling();
+    }
+
+    private void startProgressPolling() {
+        stopProgressPolling();
+        progressRunnable = new Runnable() {
             @Override
             public void run() {
-                downloadUpdate(apkUrl, versionName);
+                pollDownloadProgress();
+                progressHandler.postDelayed(this, 500);
             }
-        }, "Later");
+        };
+        progressHandler.post(progressRunnable);
+    }
+
+    private void stopProgressPolling() {
+        if (progressRunnable != null) {
+            progressHandler.removeCallbacks(progressRunnable);
+            progressRunnable = null;
+        }
+    }
+
+    private void pollDownloadProgress() {
+        DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        if (downloadManager == null || updateDownloadId < 0) return;
+        DownloadManager.Query query = new DownloadManager.Query();
+        query.setFilterById(updateDownloadId);
+        Cursor cursor = downloadManager.query(query);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                int statusIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS);
+                int downloadedIndex = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR);
+                int totalIndex = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES);
+                int status = statusIndex >= 0 ? cursor.getInt(statusIndex) : -1;
+                long downloaded = downloadedIndex >= 0 ? cursor.getLong(downloadedIndex) : 0;
+                long total = totalIndex >= 0 ? cursor.getLong(totalIndex) : 0;
+                if (total > 0) {
+                    int percent = (int) Math.min(100, downloaded * 100 / total);
+                    if (updateProgressBar != null) updateProgressBar.setProgress(percent);
+                    setUpdateStatus("Downloading update... " + percent + "%");
+                } else if (status == DownloadManager.STATUS_RUNNING || status == DownloadManager.STATUS_PENDING) {
+                    setUpdateStatus("Downloading update...");
+                }
+            }
+            cursor.close();
+        }
+    }
+
+    private void cancelUpdateDownload() {
+        stopProgressPolling();
+        if (updateDownloadId >= 0) {
+            DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (downloadManager != null && !updateReadyToInstall) {
+                downloadManager.remove(updateDownloadId);
+            }
+        }
+        unregisterUpdateDownloadReceiver();
     }
 
     private void showGlassDialog(String title, String pill, CharSequence body,
@@ -418,6 +641,7 @@ public class MainActivity extends Activity {
     }
 
     private void appendInlineMarkdown(SpannableStringBuilder out, String text) {
+        text = text.replaceAll("\\[([^\\]]+)\\]\\([^)]+\\)", "$1");
         int idx = 0;
         while (idx < text.length()) {
             int boldStart = text.indexOf("**", idx);
@@ -440,30 +664,9 @@ public class MainActivity extends Activity {
     }
 
     private void downloadUpdate(String apkUrl, String versionName) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(this, "Allow install permission, then tap Update again", Toast.LENGTH_LONG).show();
-            Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
-            settingsIntent.setData(Uri.parse("package:" + getPackageName()));
-            startActivity(settingsIntent);
-            return;
-        }
-
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(apkUrl));
-        request.setTitle("BD Admission update");
-        request.setDescription("Downloading update");
-        request.setMimeType("application/vnd.android.package-archive");
-        request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-        String safeVersion = versionName == null || versionName.isEmpty() ? "update" : versionName.replaceAll("[^A-Za-z0-9._-]", "-");
-        request.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, "BD-Admission-" + safeVersion + ".apk");
-
-        DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-        if (downloadManager == null) {
-            Toast.makeText(this, "Download service unavailable", Toast.LENGTH_LONG).show();
-            return;
-        }
-        updateDownloadId = downloadManager.enqueue(request);
-        registerUpdateDownloadReceiver();
-        Toast.makeText(this, "Update download started", Toast.LENGTH_LONG).show();
+        pendingApkUrl = apkUrl;
+        pendingVersionName = versionName;
+        onUpdateActionClicked();
     }
 
     private void registerUpdateDownloadReceiver() {
@@ -474,7 +677,8 @@ public class MainActivity extends Activity {
                 long completedId = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
                 if (completedId != updateDownloadId) return;
                 unregisterUpdateDownloadReceiver();
-                installDownloadedUpdate();
+                stopProgressPolling();
+                onUpdateDownloadComplete();
             }
         };
         registerReceiver(updateDownloadReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
@@ -489,10 +693,9 @@ public class MainActivity extends Activity {
         updateDownloadReceiver = null;
     }
 
-    private void installDownloadedUpdate() {
+    private void onUpdateDownloadComplete() {
         DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
         if (downloadManager == null) return;
-
         DownloadManager.Query query = new DownloadManager.Query();
         query.setFilterById(updateDownloadId);
         Cursor cursor = downloadManager.query(query);
@@ -505,13 +708,29 @@ public class MainActivity extends Activity {
             cursor.close();
         }
         if (!successful) {
-            Toast.makeText(this, "Update download failed", Toast.LENGTH_LONG).show();
+            setUpdateStatus("Download failed. Please try again.");
+            if (updateActionButton != null) {
+                updateActionButton.setEnabled(true);
+                updateActionButton.setText("Retry");
+            }
             return;
         }
+        updateReadyToInstall = true;
+        if (updateProgressBar != null) updateProgressBar.setProgress(100);
+        setUpdateStatus("Download complete. Tap Install to finish.");
+        if (updateActionButton != null) {
+            updateActionButton.setEnabled(true);
+            updateActionButton.setText("Install");
+        }
+    }
+
+    private void installDownloadedUpdate() {
+        DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        if (downloadManager == null) return;
 
         Uri apkUri = downloadManager.getUriForDownloadedFile(updateDownloadId);
         if (apkUri == null) {
-            Toast.makeText(this, "Downloaded update not found", Toast.LENGTH_LONG).show();
+            setUpdateStatus("Downloaded update not found. Please try again.");
             return;
         }
 
@@ -522,7 +741,19 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (awaitingInstallPermission && updateDialog != null && updateDialog.isShowing()
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && getPackageManager().canRequestPackageInstalls()) {
+            awaitingInstallPermission = false;
+            startUpdateDownload();
+        }
+    }
+
+    @Override
     protected void onDestroy() {
+        stopProgressPolling();
         unregisterUpdateDownloadReceiver();
         super.onDestroy();
     }
