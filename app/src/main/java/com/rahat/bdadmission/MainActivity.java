@@ -765,7 +765,11 @@ public class MainActivity extends Activity {
                 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && getPackageManager().canRequestPackageInstalls()) {
             awaitingInstallPermission = false;
-            installDownloadedUpdate();
+            setUpdateStatus("Permission granted. Tap Install to finish.");
+            if (updateActionButton != null) {
+                updateActionButton.setEnabled(true);
+                updateActionButton.setText("Install");
+            }
         }
         if (activityWasStopped) {
             activityWasStopped = false;
