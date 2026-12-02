@@ -90,6 +90,9 @@ public class MainActivity extends Activity {
     private String pendingVersionName = "";
     private boolean updateReadyToInstall = false;
     private boolean awaitingInstallPermission = false;
+    private boolean updatePromptShownThisSession = false;
+    private boolean updateCompletionHandled = false;
+    private boolean activityWasStopped = false;
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private Runnable progressRunnable;
 
@@ -265,7 +268,8 @@ public class MainActivity extends Activity {
 
         if (latestVersionCode <= 0 || apkUrl.isEmpty()) return;
         if (latestVersionCode <= getCurrentVersionCode()) return;
-        if (!shouldShowPromptToday("last_update_prompt_day")) return;
+        if (updatePromptShownThisSession) return;
+        updatePromptShownThisSession = true;
 
         showUpdateDialog(latestVersionName, changelog, apkUrl);
     }
@@ -410,15 +414,8 @@ public class MainActivity extends Activity {
             installDownloadedUpdate();
             return;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
-            awaitingInstallPermission = true;
-            setUpdateStatus("Allow install permission, then the download will start here.");
-            updateActionButton.setText("Allow");
-            Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
-            settingsIntent.setData(Uri.parse("package:" + getPackageName()));
-            startActivity(settingsIntent);
-            return;
-        }
+        // Download first, inside this dialog. Install permission is only
+        // needed later, when the user taps Install.
         startUpdateDownload();
     }
 
@@ -443,6 +440,7 @@ public class MainActivity extends Activity {
             setUpdateStatus("Download service unavailable. Please try again.");
             return;
         }
+        updateCompletionHandled = false;
         updateDownloadId = downloadManager.enqueue(request);
         registerUpdateDownloadReceiver();
         if (updateProgressBar != null) {
@@ -488,6 +486,16 @@ public class MainActivity extends Activity {
                 int status = statusIndex >= 0 ? cursor.getInt(statusIndex) : -1;
                 long downloaded = downloadedIndex >= 0 ? cursor.getLong(downloadedIndex) : 0;
                 long total = totalIndex >= 0 ? cursor.getLong(totalIndex) : 0;
+                if (status == DownloadManager.STATUS_SUCCESSFUL || status == DownloadManager.STATUS_FAILED) {
+                    cursor.close();
+                    if (!updateCompletionHandled) {
+                        updateCompletionHandled = true;
+                        unregisterUpdateDownloadReceiver();
+                        stopProgressPolling();
+                        onUpdateDownloadComplete();
+                    }
+                    return;
+                }
                 if (total > 0) {
                     int percent = (int) Math.min(100, downloaded * 100 / total);
                     if (updateProgressBar != null) updateProgressBar.setProgress(percent);
@@ -676,6 +684,8 @@ public class MainActivity extends Activity {
             public void onReceive(Context context, Intent intent) {
                 long completedId = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
                 if (completedId != updateDownloadId) return;
+                if (updateCompletionHandled) return;
+                updateCompletionHandled = true;
                 unregisterUpdateDownloadReceiver();
                 stopProgressPolling();
                 onUpdateDownloadComplete();
@@ -725,6 +735,14 @@ public class MainActivity extends Activity {
     }
 
     private void installDownloadedUpdate() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            awaitingInstallPermission = true;
+            setUpdateStatus("Allow install permission, then tap Install again here.");
+            Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
+            settingsIntent.setData(Uri.parse("package:" + getPackageName()));
+            startActivity(settingsIntent);
+            return;
+        }
         DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
         if (downloadManager == null) return;
 
@@ -747,8 +765,21 @@ public class MainActivity extends Activity {
                 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && getPackageManager().canRequestPackageInstalls()) {
             awaitingInstallPermission = false;
-            startUpdateDownload();
+            installDownloadedUpdate();
         }
+        if (activityWasStopped) {
+            activityWasStopped = false;
+            if (updateDialog == null || !updateDialog.isShowing()) {
+                updatePromptShownThisSession = false;
+                checkForUpdate();
+            }
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        activityWasStopped = true;
+        super.onStop();
     }
 
     @Override
