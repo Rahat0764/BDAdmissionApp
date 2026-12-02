@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070d1f" id="theme-meta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ভর্তি কাউন্টডাউন">
+<title>বিশ্ববিদ্যালয় ভর্তি পরীক্ষা ২০২৬-২৭</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #060b19;
+    --bg-secondary: rgba(15, 23, 42, 0.56);
+    --bg-card: rgba(30, 41, 59, 0.45);
+    --bg-card-hover: rgba(51, 65, 85, 0.55);
+    --border-color: rgba(255, 255, 255, 0.12);
+    --border-highlight: rgba(255, 255, 255, 0.22);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-blue: #3b82f6;
+    --accent-blue-light: #60a5fa;
+    --accent-glow: rgba(59, 130, 246, 0.22);
+    --header-from: #1e3a5f;
+    --header-to: #0f172a;
+    --scrollbar-thumb: rgba(148, 163, 184, 0.3);
+    --modal-bg: rgba(15, 23, 42, 0.78);
+    --modal-card-bg: rgba(30, 41, 59, 0.55);
+    --modal-kv-bg: rgba(15, 23, 42, 0.55);
+    --dropdown-bg: rgba(15, 23, 42, 0.88);
+    --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
+
+  [data-theme="light"] {
+    --bg-primary: #e8f0fe;
+    --bg-secondary: rgba(255, 255, 255, 0.62);
+    --bg-card: rgba(255, 255, 255, 0.66);
+    --bg-card-hover: rgba(255, 255, 255, 0.88);
+    --border-color: rgba(255, 255, 255, 0.85);
+    --border-highlight: rgba(37, 99, 235, 0.28);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-blue: #2563eb;
+    --accent-blue-light: #3b82f6;
+    --accent-glow: rgba(37, 99, 235, 0.16);
+    --header-from: #1d4ed8;
+    --header-to: #1e3a6e;
+    --scrollbar-thumb: rgba(100, 116, 139, 0.28);
+    --modal-bg: rgba(255, 255, 255, 0.84);
+    --modal-card-bg: rgba(255, 255, 255, 0.72);
+    --modal-kv-bg: rgba(241, 245, 249, 0.78);
+    --dropdown-bg: rgba(255, 255, 255, 0.92);
+    --glass-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    transition: background .4s ease, color .4s ease;
+    position: relative;
+  }
+
+  /* Ambient Glassmorphism Background Orbs */
+  .ambient-canvas {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.55;
+    transition: background .6s ease, opacity .4s ease;
+  }
+  [data-theme="light"] .ambient-orb { opacity: 0.45; filter: blur(95px); }
+  .orb-1 {
+    width: 380px;
+    height: 380px;
+    top: -110px;
+    left: -90px;
+    background: var(--accent-blue);
+    animation: floatOrb 14s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 420px;
+    height: 420px;
+    bottom: -140px;
+    right: -100px;
+    background: var(--header-from);
+    animation: floatOrb 18s ease-in-out infinite alternate-reverse;
+  }
+  .orb-3 {
+    width: 290px;
+    height: 290px;
+    top: 38%;
+    left: 42%;
+    background: var(--accent-blue-light);
+    opacity: 0.25;
+    animation: floatOrb 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatOrb {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(28px, -28px) scale(1.08); }
+  }
+
+  .app-wrapper {
+    width: 100%;
+    max-width: 460px;
+    height: 100dvh;
+    max-height: 860px;
+    background: var(--bg-secondary);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
+    animation: wrapperIn .55s cubic-bezier(.34, 1.56, .64, 1) both;
+  }
+
+  @keyframes wrapperIn {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (min-width: 900px) {
+    body { padding: 18px; }
+    .app-wrapper { width: 100%; max-width: 1440px; height: calc(100dvh - 36px); max-height: none; flex-direction: row; border-radius: 26px; }
+    .header-section { width: clamp(360px, 36vw, 520px); flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-start; border-right: 1px solid rgba(255, 255, 255, 0.12); border-bottom: none; padding: 22px 22px 24px; }
+    .content-col { flex: 1; width: auto; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+    .list-section { flex: 1; min-height: 0; padding: 20px 22px 24px; }
+    .exam-title { font-size: 24px; }
+    .countdown-value { font-size: 26px; }
+    .countdown-box { padding: 13px 8px 11px; }
+    .uni-logo { width: 46px; height: 46px; }
+    .dropdown-trigger { font-size: 15.5px; padding: 13px 38px 13px 15px; }
+  }
+
+  @media (min-width: 1150px) {
+    #unitsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+    .unit-card { margin-bottom: 0; }
+  }
+
+  @media (min-width: 1500px) {
+    body { padding: 24px; }
+    .app-wrapper { max-width: 1680px; height: calc(100dvh - 48px); border-radius: 30px; }
+    .header-section { width: clamp(420px, 34vw, 560px); padding: 26px 28px 30px; }
+    .list-section { padding: 24px 28px 28px; }
+    #unitsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .exam-title { font-size: 28px; }
+    .countdown-value { font-size: 29px; }
+  }
+
+  @media (max-width: 480px) {
+    .app-wrapper { border-radius: 0; max-height: none; height: 100dvh; border: none; }
+    body { padding: 0; }
+  }
+
+  .header-section {
+    background: linear-gradient(155deg, var(--header-from), var(--header-to));
+    padding: 15px 16px 18px;
+    position: relative;
+    flex-shrink: 0;
+    transition: background .4s ease;
+    overflow: visible;
+    z-index: 20;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .header-bg-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: saturate(.75) brightness(.45) contrast(1.08);
+    opacity: 0;
+    transition: opacity .5s ease;
+    pointer-events: none;
+  }
+
+  .header-bg-clip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.45) 100%);
+    pointer-events: none;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .dev-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: background .2s, transform .2s, border-color .2s;
+  }
+  .dev-badge:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.35); transform: translateY(-1px); }
+  .dev-badge:active { transform: scale(.97); }
+
+  .dark-toggle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 5px 11px 5px 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: background .2s, transform .15s;
+    flex-shrink: 0;
+  }
+  .dark-toggle:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+  .dark-toggle:active { transform: scale(.96); }
+
+  .toggle-icon-wrap { width: 17px; height: 17px; position: relative; flex-shrink: 0; }
+  .toggle-icon-wrap svg { position: absolute; inset: 0; transition: opacity .3s ease, transform .35s ease; }
+  [data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+  [data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(.5); }
+  [data-theme="light"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  [data-theme="light"] .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+  .toggle-label { font-size: 11px; font-weight: 600; color: #f1f5f9; white-space: nowrap; pointer-events: none; }
+
+  /* Searchable Custom Dropdown + Logo + Header Info Button */
+  .uni-select-wrap {
+    position: relative;
+    z-index: 30;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .uni-logo {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    transition: opacity .2s ease, width .3s ease, height .3s ease;
+    display: none;
+  }
+
+  .select-inner {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dropdown-trigger {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 15px;
+    padding: 12px 36px 12px 14px;
+    text-align: left;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color .2s, background .2s, transform .15s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dropdown-trigger:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.36);
+  }
+  .dropdown-trigger.open {
+    border-color: var(--accent-blue-light);
+    background: rgba(15, 23, 42, 0.48);
+  }
+  .trigger-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    min-width: 0;
+  }
+  .trigger-name-full {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .trigger-name-short,
+  .trigger-name-tiny { display: none; }
+
+  .select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #e2e8f0;
+    pointer-events: none;
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  }
+  .dropdown-trigger.open + .select-arrow {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* Custom Searchable Dropdown Menu */
+  .uni-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: var(--dropdown-bg);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity .22s ease, transform .22s cubic-bezier(.34, 1.56, .64, 1), visibility .22s;
+  }
+  .uni-dropdown-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .dropdown-search-box {
+    padding: 10px 10px 8px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .dropdown-search-icon {
+    position: absolute;
+    left: 20px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .dropdown-search-input {
+    width: 100%;
+    background: var(--modal-kv-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 9px 32px 9px 32px;
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .dropdown-search-input:focus {
+    border-color: var(--accent-blue-light);
+  }
+  .dropdown-search-input::placeholder {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .dropdown-search-clear {
+    position: absolute;
+    right: 18px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 4px;
+    display: none;
+  }
+  .dropdown-search-clear.visible { display: block; }
+
+  .dropdown-options-list {
+    max-height: 270px;
+    overflow-y: auto;
+    padding: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  .dropdown-options-list::-webkit-scrollbar { width: 4px; }
+  .dropdown-options-list::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 8px; }
+
+  .dropdown-option {
+    padding: 9px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background .15s ease;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .dropdown-option:hover, .dropdown-option.focused {
+    background: var(--bg-card-hover);
+  }
+  .dropdown-option.active {
+    background: var(--accent-glow);
+    color: var(--accent-blue-light);
+    font-weight: 700;
+  }
+  .dropdown-opt-code {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+  .dropdown-option.active .dropdown-opt-code {
+    background: var(--accent-blue);
+    color: #fff;
+  }
+  .dropdown-empty {
+    padding: 18px 12px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* Header i button */
+  .info-trigger-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .2s, transform .18s ease, border-color .2s;
+  }
+  .info-trigger-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #fff;
+    transform: translateY(-1px) scale(1.04);
+  }
+  .info-trigger-btn:active { transform: scale(.94); }
+  .app-list-count-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 5px 14px rgba(239, 68, 68, 0.45);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 16px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .app-list-count-badge[hidden] { display: none; }
+
+  /* Application list menu */
+  .app-list-group-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--accent-blue-light);
+    margin: 4px 2px 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .app-list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--modal-card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s;
+  }
+  .app-list-row:hover { transform: translateY(-1px); }
+  .app-list-row.current { border-color: var(--accent-blue-light); }
+  .app-list-row.expired { opacity: .52; filter: grayscale(.65); }
+  .app-list-row.expired .app-list-dates { text-decoration: line-through; }
+  .app-list-main { flex: 1; min-width: 0; }
+  .app-list-name {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .app-list-short {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+  .app-list-full {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .app-list-dates {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .app-list-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .app-list-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .app-list-badge.live { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .app-list-badge.fee { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .app-list-badge.upcoming { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+  .app-list-badge.waiting { background: rgba(148, 163, 184, 0.16); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4); }
+  .app-list-badge.closed { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.38); }
+  .app-list-link { flex-shrink: 0; }
+
+  @media (max-width: 560px) {
+    .dropdown-trigger { padding: 8px 34px 8px 12px; }
+    .trigger-text { white-space: normal; }
+    .trigger-name-full { display: none; }
+    .trigger-name-short {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: .02em;
+    }
+    .trigger-name-tiny {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      opacity: .78;
+      white-space: normal;
+      margin-top: 2px;
+    }
+    .app-list-row { align-items: flex-start; }
+    .app-list-name { display: block; }
+    .app-list-short {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      padding: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.15;
+    }
+    .app-list-full {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 1px;
+      white-space: normal;
+    }
+    .app-list-badge { margin-top: 2px; }
+  }
+
+  /* Compact Separate Application Deadline Countdown Bar in Header */
+  .app-deadline-bar {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 7px 11px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #f1f5f9;
+    animation: slideUp .35s ease both;
+  }
+  .app-deadline-bar.visible { display: flex; }
+  .deadline-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .deadline-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    flex-shrink: 0;
+  }
+  .deadline-dot.upcoming { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+  .deadline-dot.closed { background: #94a3b8; box-shadow: none; }
+  .deadline-timer-mono {
+    font-family: 'JetBrains Mono', 'Noto Sans Bengali', monospace;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .deadline-apply-mini {
+    color: #fff;
+    background: var(--accent-blue);
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: opacity .2s, transform .15s;
+  }
+  .deadline-apply-mini:hover { opacity: .94; transform: scale(1.03); }
+
+  .exam-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 4px;
+  }
+
+  .exam-title {
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.28;
+    animation: slideUp .4s ease both;
+    transition: font-size .3s ease;
+  }
+
+  .exam-date-line {
+    font-size: 12px;
+    color: #dbeafe;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+    font-weight: 500;
+    animation: slideUp .4s ease .05s both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .approx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #eff6ff;
+    animation: slideUp .4s ease .1s both;
+  }
+  .approx-pill b { color: #fff; font-weight: 800; }
+
+  .install-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-light));
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    animation: slideUp .4s ease .15s both;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .install-pill:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32); }
+  .install-pill:active { transform: scale(.96); }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+  }
+
+  .countdown-box {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 10px 4px 8px;
+    text-align: center;
+    animation: boxPop .4s cubic-bezier(.34, 1.56, .64, 1) both;
+    transition: padding .3s ease;
+  }
+  .countdown-box:nth-child(1) { animation-delay: .05s; }
+  .countdown-box:nth-child(2) { animation-delay: .1s; }
+  .countdown-box:nth-child(3) { animation-delay: .15s; }
+  .countdown-box:nth-child(4) { animation-delay: .2s; }
+
+  @keyframes boxPop {
+    from { opacity: 0; transform: scale(.75); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .countdown-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    display: block;
+    transition: font-size .3s ease;
+  }
+
+  .countdown-label {
+    font-size: 9.5px;
+    color: #dbeafe;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-top: 4px;
+    display: block;
+    font-weight: 600;
+  }
+
+  .finished-state {
+    text-align: center;
+    padding: 12px 0;
+    position: relative;
+    z-index: 2;
+    animation: slideUp .4s ease both;
+  }
+  .finished-icon { font-size: 36px; margin-bottom: 6px; }
+  .finished-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .finished-sub { font-size: 12px; color: #dbeafe; }
+
+  .content-col { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+
+  .list-section {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 14px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  .list-section::-webkit-scrollbar { width: 4px; }
+  .list-section::-webkit-scrollbar-track { background: transparent; }
+  .list-section::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
+
+  .list-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: .03em;
+  }
+
+  .unit-card {
+    padding: 13px 14px;
+    border-radius: 18px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 9px;
+    background: var(--bg-card);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, box-shadow .3s ease, transform .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .unit-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-highlight);
+    transform: translateY(-1px);
+  }
+
+  .unit-card.selected {
+    border-color: var(--accent-blue-light);
+    background: var(--bg-card-hover);
+    box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .unit-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: linear-gradient(180deg, var(--accent-blue-light), var(--accent-blue));
+    border-radius: 0 6px 6px 0;
+    opacity: 0;
+    transition: width .25s ease, opacity .25s ease;
+  }
+  .unit-card.selected::before { width: 4px; opacity: 1; }
+  .unit-card.passed { opacity: .58; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .unit-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.32;
+    transition: color .25s ease;
+  }
+  .unit-card.selected .unit-name { color: var(--accent-blue-light); }
+
+  .unit-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3.5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-upcoming { color: #fff; background: var(--accent-blue); }
+  .badge-done { color: var(--text-muted); background: rgba(148, 163, 184, 0.16); }
+
+  .badge-row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  .unit-info-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .2s, color .2s, border-color .2s, transform .15s;
+  }
+  .unit-info-btn:hover {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+    transform: scale(1.08);
+  }
+  .unit-info-btn:active { transform: scale(.93); }
+
+  .selected-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent-blue-light), var(--accent-blue));
+    color: #fff;
+    box-shadow: 0 3px 8px var(--accent-glow);
+    animation: checkPop .3s cubic-bezier(.34, 1.56, .64, 1) both;
+  }
+
+  @keyframes checkPop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .date-pill {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .date-pill-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .fee-mini-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-blue-light);
+    background: var(--accent-glow);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Clean & Glassmorphic Floating Info Modal (`i` icon click) */
+  .info-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .24s ease, visibility .24s ease;
+  }
+  .info-modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .info-modal-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88dvh;
+    background: var(--modal-bg);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--border-color);
+    border-radius: 26px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(16px) scale(0.96);
+    transition: transform .26s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .info-modal-backdrop.open .info-modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-header {
+    background: linear-gradient(145deg, var(--header-from), var(--header-to));
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .modal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .modal-uni-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 3.5px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: none;
+  }
+  .modal-uni-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.28;
+  }
+  .modal-unit-subtitle {
+    font-size: 11.5px;
+    color: #dbeafe;
+    margin-top: 2px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .modal-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background .2s, transform .15s;
+  }
+  .modal-close-btn:hover { background: rgba(255, 255, 255, 0.26); transform: scale(1.06); }
+
+  .modal-body {
+    padding: 15px 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  .modal-body::-webkit-scrollbar { width: 4px; }
+  .modal-body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 8px; }
+
+  .modal-section-box {
+    background: var(--modal-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 13px 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .modal-sec-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-blue-light);
+    letter-spacing: .03em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 380px) {
+    .modal-info-grid { grid-template-columns: 1fr; }
+  }
+  .modal-kv {
+    background: var(--modal-kv-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    padding: 9px 11px;
+  }
+  .modal-kv.full {
+    grid-column: 1 / -1;
+  }
+  .modal-k {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    display: block;
+  }
+  .modal-v {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+
+  .modal-deadline-live {
+    margin-top: 9px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--accent-glow);
+    border: 1px solid var(--border-highlight);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .modal-deadline-digits {
+    font-family: 'JetBrains Mono', 'Noto Sans Bengali', monospace;
+    font-weight: 700;
+    color: var(--accent-blue-light);
+  }
+
+  .modal-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .modal-action-link {
+    flex: 1;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .15s, opacity .2s;
+  }
+  .modal-action-link:hover { transform: translateY(-1px); opacity: .95; }
+  .modal-action-primary {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-light));
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 16px var(--accent-glow);
+  }
+  .modal-action-secondary {
+    background: var(--modal-kv-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+  }
+
+  .modal-unit-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .modal-unit-tab {
+    padding: 5.5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid var(--border-color);
+    background: var(--modal-kv-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+    transition: all .18s ease;
+  }
+  .modal-unit-tab:hover {
+    border-color: var(--accent-blue-light);
+    color: var(--text-primary);
+  }
+  .modal-unit-tab.active {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+    box-shadow: 0 4px 10px var(--accent-glow);
+  }
+
+  .modal-note-text {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="ambient-canvas">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+</div>
+
+<div class="app-wrapper">
+  <div class="header-section">
+    <div class="header-bg-clip">
+      <div class="header-bg-image" id="headerBgImage"></div>
+    </div>
+    <div class="top-bar">
+      <a href="https://linkedin.com/in/RahatAhmedX" target="_blank" rel="noopener noreferrer" class="dev-badge">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Developed by <strong style="color:#fff">Rahat</strong>
+      </a>
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+        <div class="toggle-icon-wrap">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </div>
+        <span class="toggle-label" id="toggleLabel">ডার্ক মোড</span>
+      </button>
+    </div>
+
+    <div class="uni-select-wrap">
+      <img class="uni-logo" id="uniLogo" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+      <div class="select-inner" id="customDropdownWrap">
+        <button type="button" class="dropdown-trigger" id="uniDropdownBtn" aria-expanded="false">
+          <span class="trigger-text" id="uniTriggerText">
+            <span class="trigger-name-full" id="uniTriggerFull">ঢাকা বিশ্ববিদ্যালয় (DU)</span>
+            <span class="trigger-name-short" id="uniTriggerShort">DU</span>
+            <span class="trigger-name-tiny" id="uniTriggerTiny">ঢাকা বিশ্ববিদ্যালয়</span>
+          </span>
+        </button>
+        <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+
+        <div class="uni-dropdown-menu" id="uniDropdownMenu">
+          <div class="dropdown-search-box">
+            <svg class="dropdown-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="dropdown-search-input" id="uniSearchInput" placeholder="বিশ্ববিদ্যালয় বা সংক্ষিপ্ত নাম খুঁজুন..." autocomplete="off">
+            <button type="button" class="dropdown-search-clear" id="uniSearchClear" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="dropdown-options-list" id="uniOptionsList"></div>
+        </div>
+      </div>
+
+      <button type="button" class="info-trigger-btn" id="headerInfoBtn" title="বিস্তারিত ভর্তি তথ্য ও আবেদন লিংক" aria-label="বিস্তারিত তথ্য">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      </button>
+
+      <button type="button" class="info-trigger-btn" id="appListBtn" title="সকল আবেদনের তালিকা" aria-label="আবেদনের তালিকা">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <span class="app-list-count-badge" id="appListCountBadge" hidden>0</span>
+      </button>
+    </div>
+
+    <div class="app-deadline-bar" id="appDeadlineBar"></div>
+
+    <div id="nextUnitContent"></div>
+  </div>
+
+  <div class="content-col">
+    <div class="list-section">
+      <div class="list-title" id="listTitle"></div>
+      <div id="unitsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Info Modal (`i` icon click) -->
+<div class="info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <img class="modal-uni-logo" id="modalUniLogo" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+        <div style="min-width:0">
+          <div class="modal-uni-title" id="modalUniTitle"></div>
+          <div class="modal-unit-subtitle" id="modalUnitSub"></div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBodyContent"></div>
+  </div>
+</div>
+
+<!-- Application List Menu Modal -->
+<div class="info-modal-backdrop" id="appListBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div>
+          <div class="modal-uni-title">আবেদনের তালিকা</div>
+          <div class="modal-unit-subtitle">চলমান ও আসন্ন আবেদন, তারিখ ও সময়সহ</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="appListCloseBtn" aria-label="বন্ধ করুন">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="appListBody"></div>
+  </div>
+</div>
+
+<script>
+  const toBnNum = n => n.toString().replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const fmtDate = d => new Date(d).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long' });
+  const fmtDay = d => new Date(d).toLocaleDateString('bn-BD', { weekday: 'long' });
+  const fmtYear = d => toBnNum(new Date(d).getFullYear());
+  const fmtFullDate = d => `${fmtDate(d)} ${fmtYear(d)}`;
+
+  const SVG_CAL = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`;
+  const SVG_CAL13 = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`;
+  const SVG_BOOK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+  const SVG_HOURGLASS = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>`;
+  const SVG_DOWNLOAD = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+  const SVG_INFO = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
+  const SVG_EXT = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
+  const insideNativeApp = typeof Android !== 'undefined';
+
+  function safeGetStorage(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function safeSetStorage(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function safeRemoveStorage(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+  function safeClearPrefix(prefix) {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf(prefix) === 0) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+  }
+
+  let installApkUrl = null;
+  if (!insideNativeApp) {
+    fetch('/api/apk-url').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.url) {
+          installApkUrl = data.url;
+          renderHero(true);
+        }
+      })
+      .catch(function () {});
+  }
+
+  const UNIVERSITIES = {
+    DU: {
+      name: "ঢাকা বিশ্ববিদ্যালয় (DU)",
+      searchTerms: "ঢাকা বিশ্ববিদ্যালয় ঢাকা ইউনিভার্সিটি ঢাবি Dhaka University University of Dhaka DU",
+      logo: "assets/logo/du.png",
+      campusBg: "assets/background/du.webp",
+      theme: {
+        dark:  { headerFrom: '#2f1b72', headerTo: '#0f0a2e', accent: '#d4af37', accentLight: '#e8c565', glow: 'rgba(212,175,55,0.16)' },
+        light: { headerFrom: '#4c2889', headerTo: '#2f1b72', accent: '#b8860b', accentLight: '#d4af37', glow: 'rgba(184,134,11,0.1)' }
+      },
+      applyFrom: '2026-11-11T12:00:00',
+      applyTo: '2026-11-28T23:59:00',
+      applyWindowText: '১১ নভেম্বর ২০২৬ (দুপুর ১২:০০টা) থেকে ২৮ নভেম্বর ২০২৬ (রাত ১১:৫৯টা), ২৩ নভেম্বরের বিশেষ বিজ্ঞপ্তিতে সময়সীমা ৩ দিন বাড়ানো হয়েছে',
+      admitCardText: 'IBA ও বিজ্ঞান ইউনিট: ২ ডিসেম্বর ২০২৬ বিকাল ৩:০০টা থেকে (IBA: ৫ ডিসেম্বর সকাল ৯:০০টা পর্যন্ত; বিজ্ঞান: ১২ ডিসেম্বর সকাল ১০:০০টা পর্যন্ত); কলা, আইন ও সামাজিক বিজ্ঞান, চারুকলা ও ব্যবসায় শিক্ষা ইউনিট: ৭ ডিসেম্বর ২০২৬ বিকাল ৩:০০টা থেকে পরীক্ষার দিন সকাল ১০:০০টা পর্যন্ত',
+      applyUrl: 'https://admission.eis.du.ac.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/ye7sxu2cx5',
+      classStart: '2027-03-28',
+      examNote: 'ভর্তি পরীক্ষা মোট ১২০ নম্বরে মূল্যায়ন করা হবে (পরীক্ষা ১০০ + SSC ও HSC জিপিএ ২০)। বিজ্ঞান, কলা ও ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা ঢাকাসহ ৮টি বিভাগীয় শহরে অনুষ্ঠিত হবে। নোট: ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করেছেন, পূর্বঘোষিত সূচিতেই (৫ ডিসেম্বর IBA দিয়ে শুরু) পরীক্ষা নিতে আর আইনি বাধা নেই।',
+      units: [
+        { id: 'iba', code: 'IBA', name: 'IBA Unit', sub: 'ব্যবসায় প্রশাসন ইনস্টিটিউট', date: '2026-12-05T10:00:00', fee: '৳১,৫০০', time: 'সকাল ১০:০০টা - দুপুর ১২:০০টা', method: '৭০ নম্বর MCQ (৯০ মিনিট) + ৩০ নম্বর বর্ণনামূলক (৩০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, জীববিজ্ঞান, ফার্মেসি, আর্থ অ্যান্ড এনভায়রনমেন্টাল সায়েন্সেস ও ইঞ্জিনিয়ারিং অনুষদ', date: '2026-12-12T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
+        { id: 'b', code: 'B', name: 'B Unit (কলা, আইন ও সামাজিক বিজ্ঞান)', sub: 'কলা, আইন ও সামাজিক বিজ্ঞান অনুষদ', date: '2026-12-19T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
+        { id: 'cha', code: 'CHA', name: 'CHA Unit (চারুকলা)', sub: 'চারুকলা অনুষদ', date: '2026-12-22T11:00:00', fee: '৳১,৪০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৪০ নম্বর সাধারণ জ্ঞান MCQ (৩০ মিনিট) + ৬০ নম্বর অঙ্কন (৬০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
+        { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2026-12-26T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' }
+      ]
+    },
+    RU: {
+      name: "রাজশাহী বিশ্ববিদ্যালয় (RU)",
+      searchTerms: "রাজশাহী বিশ্ববিদ্যালয় রাজশাহী ইউনিভার্সিটি রাবি Rajshahi University University of Rajshahi RU",
+      logo: "assets/logo/ru.png",
+      campusBg: "assets/background/ru.webp",
+      theme: {
+        dark:  { headerFrom: '#1e3a8a', headerTo: '#0f172a', accent: '#facc15', accentLight: '#fde047', glow: 'rgba(250,204,21,0.16)' },
+        light: { headerFrom: '#1d4ed8', headerTo: '#1e3a8a', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
+      },
+      applyFrom: '2026-11-15T12:00:00',
+      applyTo: '2026-11-30T23:59:00',
+      applyWindowText: '১৫ নভেম্বর ২০২৬ (দুপুর ১২:০০টা) থেকে ৩০ নভেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      applyUrl: 'https://admission.ru.ac.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/syafosa3pv',
+      examNote: '১২ নভেম্বরের নতুন বিজ্ঞপ্তি অনুযায়ী পরীক্ষা জানুয়ারির পরিবর্তে ফেব্রুয়ারিতে অনুষ্ঠিত হবে। রাজশাহী, ঢাকা, চট্টগ্রাম, খুলনা, রংপুর, সিলেট, ময়মনসিংহ ও বরিশাল কেন্দ্রে পরীক্ষা হবে। HSC সম্পূরক পরীক্ষায় উত্তীর্ণরা ফল প্রকাশের পর ৭ দিন পর্যন্ত আবেদন করতে পারবে।',
+      units: [
+        { id: 'b', code: 'B', name: 'B Unit (বাণিজ্য)', sub: 'বিজনেস স্টাডিজ অনুষদ ও আইবিএ', date: '2027-02-12T11:00:00', fee: '৳১,১০০', time: 'বেলা ১১:০০টা - ১২:০০টা / বিকেল ৩:০০টা - ৪:০০টা', method: '১০০ নম্বরের MCQ (৮০টি প্রশ্ন, সময় ১ ঘণ্টা, প্রতি ৪টি ভুল উত্তরে ১ নম্বর কাটা)' },
+        { id: 'c', code: 'C', name: 'C Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, কৃষি, প্রকৌশল, জীববিজ্ঞান, ভূ-বিজ্ঞান, ফিশারিজ ও ভেটেরিনারি অনুষদ', date: '2027-02-13T11:00:00', fee: '৳১,৩২০', time: 'বেলা ১১:০০টা - ১২:০০টা / দুপুর ২:০০টা - ৩:০০টা', method: '১০০ নম্বরের MCQ (৮০টি প্রশ্ন, সময় ১ ঘণ্টা, প্রতি ৪টি ভুল উত্তরে ১ নম্বর কাটা)' },
+        { id: 'a', code: 'A', name: 'A Unit (মানবিক)', sub: 'কলা, আইন, সামাজিক বিজ্ঞান, চারুকলা অনুষদ ও শিক্ষা ইনস্টিটিউট', date: '2027-02-20T11:00:00', fee: '৳১,৩২০', time: 'বেলা ১১:০০টা - ১২:০০টা / দুপুর ২:০০টা - ৩:০০টা', method: '১০০ নম্বরের MCQ (৮০টি প্রশ্ন, সময় ১ ঘণ্টা, প্রতি ৪টি ভুল উত্তরে ১ নম্বর কাটা)' }
+      ]
+    },
+    JNU: {
+      name: "জগন্নাথ বিশ্ববিদ্যালয় (JnU)",
+      searchTerms: "জগন্নাথ বিশ্ববিদ্যালয় জগন্নাথ ইউনিভার্সিটি জবি Jagannath University JnU JNU",
+      logo: "assets/logo/jnu.png",
+      campusBg: "assets/background/jnu.webp",
+      theme: {
+        dark:  { headerFrom: '#5c1a1a', headerTo: '#1c0f0a', accent: '#e0752e', accentLight: '#f2994a', glow: 'rgba(224,117,46,0.18)' },
+        light: { headerFrom: '#b91c1c', headerTo: '#7c2d12', accent: '#c2410c', accentLight: '#ea580c', glow: 'rgba(194,65,12,0.12)' }
+      },
+      applyFrom: '2026-11-25T12:00:00',
+      applyTo: '2026-12-10T23:59:00',
+      applyWindowText: '২৫ নভেম্বর ২০২৬ (দুপুর ১২:০০টা) থেকে ১০ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      applyUrl: 'https://admission.jnu.ac.bd/',
+      sourceUrl: 'https://www.dhakatribune.com/amp/bangladesh/campus1/424358/jnu-announces-admission-test-schedule-for-2026-27',
+      classStart: '2027-04-04',
+      examNote: '১১ নভেম্বর ২০২৬ তারিখের সংশোধিত বিজ্ঞপ্তি অনুযায়ী আবেদন ২৫ নভেম্বর শুরু হয়েছে। এবার A, B ও D ইউনিটে মোট ও পৃথক জিপিএ শর্ত এবং E ইউনিটে মোট জিপিএ শর্ত কমানো হয়েছে (C ইউনিট অপরিবর্তিত)। যোগ্যতা: SSC ২০২৩/২০২৪ ও HSC ২০২৬। সকল ইউনিটের পরীক্ষা ঢাকায় অনুষ্ঠিত হবে।',
+      units: [
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান ও লাইফ অ্যান্ড আর্থ সায়েন্স)', sub: 'বিজ্ঞান এবং লাইফ অ্যান্ড আর্থ সায়েন্স অনুষদ', date: '2027-01-01T10:00:00', fee: '৳১,২০০', time: 'সকাল ১০:০০টা - ১১:০০টা', method: 'MCQ পদ্ধতি (১ ঘণ্টা); কেন্দ্র: ঢাকা' },
+        { id: 'e', code: 'E', name: 'E Unit (চারুকলা)', sub: 'চারুকলা অনুষদ', date: '2027-01-08T10:00:00', fee: '৳১,৫০০', time: 'সকাল ১০:০০টা - ১১:৩০টা', method: 'MCQ ও ব্যবহারিক/অঙ্কন পরীক্ষা (১ ঘণ্টা ৩০ মিনিট); কেন্দ্র: ঢাকা' },
+        { id: 'b', code: 'B', name: 'B Unit (কলা ও আইন অনুষদ)', sub: 'কলা ও আইন অনুষদ', date: '2027-01-15T10:00:00', fee: '৳১,২০০', time: 'সকাল ১০:০০টা - ১১:০০টা', method: 'MCQ পদ্ধতি (১ ঘণ্টা); কেন্দ্র: ঢাকা' },
+        { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2027-01-22T10:00:00', fee: '৳১,২০০', time: 'সকাল ১০:০০টা - ১১:০০টা', method: 'MCQ পদ্ধতি (১ ঘণ্টা); কেন্দ্র: ঢাকা' },
+        { id: 'd', code: 'D', name: 'D Unit (সামাজিক বিজ্ঞান)', sub: 'সামাজিক বিজ্ঞান অনুষদ', date: '2027-01-23T10:00:00', fee: '৳১,২০০', time: 'সকাল ১০:০০টা - ১১:০০টা', method: 'MCQ পদ্ধতি (১ ঘণ্টা); কেন্দ্র: ঢাকা' }
+      ]
+    },
+    KUET: {
+      name: "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (KUET)",
+      searchTerms: "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় কুয়েট খুলনা ইঞ্জিনিয়ারিং Khulna University of Engineering and Technology KUET",
+      logo: "assets/logo/kuet.png",
+      campusBg: "assets/background/kuet.webp",
+      theme: {
+        dark:  { headerFrom: '#047857', headerTo: '#0f172a', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.16)' },
+        light: { headerFrom: '#059669', headerTo: '#047857', accent: '#b45309', accentLight: '#d97706', glow: 'rgba(180,83,9,0.1)' }
+      },
+      applyFrom: '2026-11-10T10:00:00',
+      applyTo: '2026-12-10T17:00:00',
+      applyWindowText: '১০ নভেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ১০ ডিসেম্বর ২০২৬ (বিকেল ৫:০০টা)',
+      applyUrl: 'https://admission.kuet.ac.bd/',
+      sourceUrl: 'https://admission.kuet.ac.bd/uploads/notices/1.UG-Admission-2026-Circular.pdf',
+      examNote: 'খুলনা, ঢাকা ও রাজশাহী এই তিন বিভাগীয় শহরে একই তারিখে পরীক্ষা হবে। যোগ্য প্রার্থীদের তালিকা প্রকাশ ২০ ডিসেম্বর ২০২৬। মোট ১৭টি বিভাগে ১,১০৫টি আসন।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (B.Sc. Engg, BURP ও B.Arch)', sub: 'সিভিল, ইইই ও মেকানিক্যাল অনুষদভুক্ত ১৭টি বিভাগ', date: '2027-01-08T09:30:00', fee: '৳১,৫০০ (খুলনা) / ৳১,৮০০ (ঢাকা ও রাজশাহী)', time: 'সকাল ৯:৩০টা - দুপুর ১২:৩০টা (B.Arch অঙ্কন: ১২:৪৫ - ১:৪৫)', method: '৩ ঘণ্টায় ১০০টি MCQ (মোট ৫০০ নম্বর: গণিত ১৫০, পদার্থ ১৫০, রসায়ন ১৫০, ইংরেজি ৫০) + B.Arch প্রার্থীদের ১ ঘণ্টার মুক্তহস্ত অঙ্কন (১০০ নম্বর)' }
+      ]
+    },
+    CU: {
+      name: "চট্টগ্রাম বিশ্ববিদ্যালয় (CU)",
+      searchTerms: "চট্টগ্রাম বিশ্ববিদ্যালয় চট্টগ্রাম ইউনিভার্সিটি চিটাগং ইউনিভার্সিটি চবি Chittagong University University of Chittagong CU",
+      logo: "assets/logo/cu.png",
+      campusBg: "assets/background/cu.webp",
+      theme: {
+        dark:  { headerFrom: '#27272a', headerTo: '#0f172a', accent: '#94a3b8', accentLight: '#cbd5e1', glow: 'rgba(148,163,184,0.14)' },
+        light: { headerFrom: '#3f3f46', headerTo: '#27272a', accent: '#64748b', accentLight: '#94a3b8', glow: 'rgba(100,116,139,0.1)' }
+      },
+      applyFrom: '2026-12-10T11:00:00',
+      applyTo: '2027-01-10T23:59:00',
+      feeTo: '2027-01-12T23:59:00',
+      applyWindowText: '১০ ডিসেম্বর ২০২৬ থেকে ১০ জানুয়ারি ২০২৭ (ফি জমা ১২ জানুয়ারি রাত ১১:৫৯টা পর্যন্ত)',
+      applyUrl: 'https://admission.cu.ac.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/1y77b9fdlp',
+      examNote: 'চট্টগ্রাম, ঢাকা ও রাজশাহীতে মূল ৪ ইউনিটের পরীক্ষা হবে। B1, B2 ও D1 উপ-ইউনিটের পরীক্ষা শুধুমাত্র চবি ক্যাম্পাসে অনুষ্ঠিত হবে। পোষ্য কোটা বাতিল করা হয়েছে।',
+      units: [
+        { id: 'c',  code: 'C',  name: 'C Unit (বাণিজ্য)', sub: 'ব্যবসায় প্রশাসন অনুষদ', date: '2027-01-29T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: '১০০ নম্বরের MCQ + জিপিএ ২০; কেন্দ্র: চট্টগ্রাম, ঢাকা ও রাজশাহী' },
+        { id: 'a',  code: 'A',  name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, জীববিজ্ঞান, ইঞ্জিনিয়ারিং ও মেরিন সায়েন্সেস অনুষদ', date: '2027-01-30T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: '১০০ নম্বরের MCQ + জিপিএ ২০; কেন্দ্র: চট্টগ্রাম, ঢাকা ও রাজশাহী' },
+        { id: 'b1', code: 'B1', name: 'B1 উপ-ইউনিট (চারুকলা)', sub: 'নাট্যকলা, চারুকলা ও সংগীত বিভাগ', date: '2027-02-03T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: 'MCQ ও ব্যবহারিক পরীক্ষা; কেন্দ্র: শুধু চবি ক্যাম্পাস' },
+        { id: 'b2', code: 'B2', name: 'B2 উপ-ইউনিট (ভাষা)', sub: 'আরবি, ইসলামিক স্টাডিজ ও পালি বিভাগ', date: '2027-02-04T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: '১০০ নম্বরের MCQ; কেন্দ্র: শুধু চবি ক্যাম্পাস' },
+        { id: 'b',  code: 'B',  name: 'B Unit (কলা ও মানববিদ্যা)', sub: 'কলা ও মানববিদ্যা অনুষদভুক্ত ৯টি বিষয়', date: '2027-02-05T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: '১০০ নম্বরের MCQ + জিপিএ ২০; কেন্দ্র: চট্টগ্রাম, ঢাকা ও রাজশাহী' },
+        { id: 'd',  code: 'D',  name: 'D Unit (সমাজবিজ্ঞান ও আইন)', sub: 'সমাজবিজ্ঞান, আইন, শিক্ষা অনুষদ, ভূগোল ও মনোবিজ্ঞান', date: '2027-02-06T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: '১০০ নম্বরের MCQ + জিপিএ ২০; কেন্দ্র: চট্টগ্রাম, ঢাকা ও রাজশাহী' },
+        { id: 'd1', code: 'D1', name: 'D1 উপ-ইউনিট (খেলাধুলা)', sub: 'ফিজিক্যাল এডুকেশন অ্যান্ড স্পোর্টস সায়েন্স বিভাগ', date: '2027-02-08T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: 'MCQ ও ব্যবহারিক মাঠ পরীক্ষা; কেন্দ্র: শুধু চবি ক্যাম্পাস' }
+      ]
+    },
+    COU: {
+      name: "কুমিল্লা বিশ্ববিদ্যালয় (CoU)",
+      searchTerms: "কুমিল্লা বিশ্ববিদ্যালয় কুমিল্লা ইউনিভার্সিটি কুবি Comilla University Cumilla University CoU COU",
+      logo: "assets/logo/cou.png",
+      campusBg: "assets/background/cou.webp",
+      theme: {
+        dark:  { headerFrom: '#7c2d12', headerTo: '#0f172a', accent: '#f59e0b', accentLight: '#fbbf24', glow: 'rgba(245,158,11,0.16)' },
+        light: { headerFrom: '#9a3412', headerTo: '#7c2d12', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.1)' }
+      },
+      applyFrom: '2026-12-10T00:00:00',
+      applyTo: '2026-12-31T23:59:00',
+      applyWindowText: '১০ ডিসেম্বর ২০২৬ থেকে ৩১ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      applyUrl: 'https://www.cou.ac.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/gpl5kef7h0',
+      examNote: 'কুমিল্লা বিশ্ববিদ্যালয়ের নিজস্ব ব্যবস্থাপনায় কুমিল্লা, চট্টগ্রাম ও রাজশাহী কেন্দ্রে পরীক্ষা অনুষ্ঠিত হবে।',
+      units: [
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান ও প্রকৌশল)', sub: 'বিজ্ঞান ও প্রকৌশল অনুষদ', date: '2027-02-05T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'সকাল ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: কুমিল্লা, চট্টগ্রাম ও রাজশাহী' },
+        { id: 'b', code: 'B', name: 'B Unit (কলা, সামাজিক বিজ্ঞান ও আইন)', sub: 'কলা ও মানবিক, সামাজিক বিজ্ঞান এবং আইন অনুষদ', date: '2027-02-06T15:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'বিকেল ৩:০০টা - ৪:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: কুমিল্লা, চট্টগ্রাম ও রাজশাহী' },
+        { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2027-02-07T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,০০০)', time: 'সকাল ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: কুমিল্লা, চট্টগ্রাম ও রাজশাহী' }
+      ]
+    },
+    KU: {
+      name: "খুলনা বিশ্ববিদ্যালয় (KU)",
+      searchTerms: "খুলনা বিশ্ববিদ্যালয় খুলনা ইউনিভার্সিটি খুবি Khulna University KU",
+      logo: "assets/logo/ku.png",
+      campusBg: "assets/background/ku.webp",
+      theme: {
+        dark:  { headerFrom: '#0c4a6e', headerTo: '#0f172a', accent: '#f97316', accentLight: '#fb923c', glow: 'rgba(249,115,22,0.16)' },
+        light: { headerFrom: '#0369a1', headerTo: '#0c4a6e', accent: '#ea580c', accentLight: '#f97316', glow: 'rgba(234,88,12,0.1)' }
+      },
+      applyWindowText: ' পূর্ণাঙ্গ বিজ্ঞপ্তিতে জানানো হবে',
+      applyUrl: 'https://admission.ku.ac.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/hgpvg1h5jx',
+      examNote: '১৭ ও ১৮ ডিসেম্বরের পূর্বঘোষিত তারিখ পরিবর্তন করে ৪ ও ৫ ফেব্রুয়ারি ২০২৭ নির্ধারণ করা হয়েছে।',
+      units: [
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান, প্রকৌশল ও প্রযুক্তিবিদ্যা)', sub: 'স্কুল অব সায়েন্স, ইঞ্জিনিয়ারিং অ্যান্ড টেকনোলজি', date: '2027-02-04T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: 'MCQ ও লিখিত সমন্বিত পদ্ধতি' },
+        { id: 'b', code: 'B', name: 'B Unit (জীববিজ্ঞান স্কুল)', sub: 'স্কুল অব লাইফ সায়েন্সেস', date: '2027-02-04T14:30:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'দুপুর ২:৩০টা (সম্ভাব্য)', method: 'MCQ ও লিখিত সমন্বিত পদ্ধতি' },
+        { id: 'c', code: 'C', name: 'C Unit (কলা, সামাজিক বিজ্ঞান, আইন, শিক্ষা ও চারুকলা)', sub: 'আর্টস অ্যান্ড হিউম্যানিটিজ, সোশ্যাল সায়েন্সেস, ল, এডুকেশন ও ফাইন আর্টস স্কুল', date: '2027-02-05T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: 'MCQ ও লিখিত (চারুকলায় অঙ্কনসহ)' },
+        { id: 'd', code: 'D', name: 'D Unit (ব্যবস্থাপনা ও ব্যবসায় প্রশাসন)', sub: 'স্কুল অব ম্যানেজমেন্ট অ্যান্ড বিজনেস অ্যাডমিনিস্ট্রেশন', date: '2027-02-05T14:30:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'দুপুর ২:৩০টা (সম্ভাব্য)', method: 'MCQ ও লিখিত সমন্বিত পদ্ধতি' }
+      ]
+    },
+    BUET: {
+      name: "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (BUET)",
+      searchTerms: "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় বুয়েট ইঞ্জিনিয়ারিং Bangladesh University of Engineering and Technology BUET",
+      logo: "assets/logo/buet.png",
+      campusBg: "assets/background/buet.webp",
+      theme: {
+        dark:  { headerFrom: '#590d0d', headerTo: '#0f172a', accent: '#ef4444', accentLight: '#f87171', glow: 'rgba(239,68,68,0.16)' },
+        light: { headerFrom: '#991b1b', headerTo: '#590d0d', accent: '#dc2626', accentLight: '#ef4444', glow: 'rgba(220,38,38,0.1)' }
+      },
+      applyFrom: '2026-12-01T10:00:00',
+      applyTo: '2027-01-07T15:00:00',
+      feeTo: '2027-01-08T15:00:00',
+      applyWindowText: '১ ডিসেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ৭ জানুয়ারি ২০২৭ (বিকেল ৩:০০টা); ফি জমা ৮ জানুয়ারি বিকেল ৩:০০টা পর্যন্ত',
+      applyUrl: 'https://www.buet.ac.bd/web/#/ugAdmission/1',
+      sourceUrl: 'https://en.prothomalo.com/amp/story/youth/education/fxxhkdlchm',
+      examNote: '২২ নভেম্বর ২০২৬ প্রকাশিত চূড়ান্ত ভর্তি বিজ্ঞপ্তি: মোট ১,৩০৯টি আসন (সাধারণ ১,৩০৫ + ক্ষুদ্র নৃগোষ্ঠীর জন্য সংরক্ষিত ৪)। ভর্তি পরীক্ষা ১ ফেব্রুয়ারি ২০২৭। প্রাক-নির্বাচনী পরীক্ষা ছাড়াই HSC-তে উচ্চতর গণিত, পদার্থ ও রসায়নের মোট নম্বরের ভিত্তিতে সর্বোচ্চ ১০,০০০ প্রার্থীকে মূল লিখিত পরীক্ষায় বসার সুযোগ দেওয়া হবে; যোগ্য প্রার্থীদের তালিকা প্রকাশ ১৬ জানুয়ারি ২০২৭। যোগ্যতা: SSC (বিজ্ঞান) জিপিএ কমপক্ষে ৪.০০ এবং HSC জিপিএ ৫.০০ (উচ্চতর গণিত, পদার্থ ও রসায়নে পৃথকভাবে ৫.০০)।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'স্নাতক চূড়ান্ত ভর্তি পরীক্ষা (ক ও খ গ্রুপ)', sub: 'প্রকৌশল, পুরকৌশল, যন্ত্রকৌশল, তড়িৎকৌশল ও স্থাপত্য অনুষদ', date: '2027-02-01T09:00:00', fee: 'ক গ্রুপ ৳১,৫০০; খ গ্রুপ ৳২,০০০', time: 'Module A সকাল ৯:০০টা - দুপুর ১২:০০টা; Module B (স্থাপত্য) দুপুর ২:৩০টা - বিকেল ৪:০০টা', method: 'লিখিত পরীক্ষা: ক গ্রুপ ৬০০ নম্বর (উচ্চতর গণিত, পদার্থ, রসায়ন); খ গ্রুপে অতিরিক্ত Module B ৪০০ নম্বর (মুক্তহস্ত অঙ্কন ও ভিজ্যুয়াল-স্পেশাল ইন্টেলিজেন্স); কেন্দ্র: বুয়েট ক্যাম্পাস, ঢাকা' }
+      ]
+    },
+    JU: {
+      name: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (JU)",
+      searchTerms: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় জাহাঙ্গীরনগর ইউনিভার্সিটি জাবি Jahangirnagar University JU",
+      logo: "assets/logo/ju.png",
+      campusBg: "assets/background/ju.webp",
+      theme: {
+        dark:  { headerFrom: '#3b0764', headerTo: '#0f172a', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
+        light: { headerFrom: '#581c87', headerTo: '#3b0764', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
+      },
+      applyFrom: '2026-11-22T10:00:00',
+      applyTo: '2026-12-15T23:59:00',
+      applyWindowText: '২২ নভেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ১৫ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      applyUrl: 'https://admission.juniv.edu/',
+      sourceUrl: 'https://www.tbsnews.net/bangladesh/education/ju-admission-applications-2026-27-session-open-22-november-tests-january',
+      examNote: '১৬ নভেম্বর ২০২৬ প্রকাশিত ভর্তি বিজ্ঞপ্তি (২০২৬-২৭ শিক্ষাবর্ষ): সাতটি ইউনিটের অধীনে ৩৭টি বিভাগ ও ইনস্টিটিউটে মোট ১,৮৪৮টি আসন (ছাত্র ৯২৪ + ছাত্রী ৯২৪)। সব ইউনিটে জিপিএ শর্ত শিথিল করা হয়েছে এবং দ্বিতীয়বার পরীক্ষার সুযোগ থাকছে। যোগ্যতা: SSC ২০২৩/২০২৪ ও HSC ২০২৫/২০২৬। প্রবেশপত্র ডাউনলোড ২৫ ডিসেম্বর ২০২৬ থেকে। ইউনিটভিত্তিক চূড়ান্ত তারিখ, সময়সূচি ও সিটপ্ল্যান পরে admission.juniv.edu-তে প্রকাশ করা হবে; পরীক্ষা শেষের সর্বোচ্চ ৭ দিনের মধ্যে ইউনিটভিত্তিক ফল প্রকাশ করা হবে। ২৩ নভেম্বর আপিল বিভাগ হাইকোর্টের স্থগিতাদেশ স্থগিত করায় পূর্বঘোষিত সূচিতেই (১০–২১ জানুয়ারি ২০২৭) পরীক্ষা নিতে আর আইনি বাধা নেই।',
+      units: [
+        { id: 'a', code: 'A', name: 'A Unit (গাণিতিক ও পদার্থ বিজ্ঞান)', sub: 'গাণিতিক ও পদার্থ বিজ্ঞান অনুষদ ও IIT; ৪২৪ আসন', date: '2027-01-10T10:00:00', fee: '৳৮০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' },
+        { id: 'b', code: 'B', name: 'B Unit (সমাজবিজ্ঞান)', sub: 'সমাজবিজ্ঞান ও আইন অনুষদ; ৩৯৬ আসন', date: '2027-01-10T10:00:00', fee: '৳৮০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' },
+        { id: 'c', code: 'C', name: 'C Unit (কলা ও মানবিকী)', sub: 'কলা ও মানবিকী অনুষদ ও তুলনামূলক সাহিত্য ইনস্টিটিউট; ৪০২ আসন', date: '2027-01-10T10:00:00', fee: '৳৮০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' },
+        { id: 'c1', code: 'C1', name: 'C1 Unit (নাটক ও চারুকলা)', sub: 'নাটক ও নাট্যতত্ত্ব এবং চারুকলা বিভাগ; ৬৪ আসন', date: '2027-01-10T10:00:00', fee: '৳৬০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; C1 ইউনিটে ব্যবহারিক পরীক্ষা প্রযোজ্য; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' },
+        { id: 'd', code: 'D', name: 'D Unit (জীববিজ্ঞান)', sub: 'জীববিজ্ঞান অনুষদ; ৩১৬ আসন', date: '2027-01-10T10:00:00', fee: '৳৮০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' },
+        { id: 'e', code: 'E', name: 'E Unit (বিজনেস স্টাডিজ)', sub: 'বিজনেস স্টাডিজ অনুষদ; ১৭৬ আসন', date: '2027-01-10T10:00:00', fee: '৳৭০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' },
+        { id: 'iba-ju', code: 'IBA-JU', name: 'IBA-JU (ব্যবসায় প্রশাসন)', sub: 'ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন; ৭০ আসন', date: '2027-01-10T10:00:00', fee: '৳৬০০ (+১.২% সার্ভিস চার্জ)', time: '১০ জানুয়ারি থেকে ২১ জানুয়ারি ২০২৭ (শুক্র, শনি ও সরকারি ছুটি ব্যতীত, শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ পরে প্রকাশ করা হবে)', method: '৮০টি MCQ প্রশ্নে ৯০ নম্বর (প্রতি প্রশ্ন ১.১২৫, ভুল উত্তরে ০.২০ কাটা, সময় ৫৫ মিনিট + OMR পূরণে ৫ মিনিট, পাস নম্বর ৪০) + SSC ও HSC ফলের ভিত্তিতে ১০ নম্বর; কেন্দ্র: জাবি ক্যাম্পাস, সাভার' }
+      ]
+    },
+    SUST: {
+      name: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)",
+      searchTerms: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় শাবিপ্রবি সাস্ট সিলেট ইউনিভার্সিটি Shahjalal University of Science and Technology SUST",
+      logo: "assets/logo/sust.png",
+      campusBg: "assets/background/sust.webp",
+      theme: {
+        dark:  { headerFrom: '#115e59', headerTo: '#0f172a', accent: '#f59e0b', accentLight: '#fbbf24', glow: 'rgba(245,158,11,0.16)' },
+        light: { headerFrom: '#0f766e', headerTo: '#115e59', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.1)' }
+      },
+      applyWindowText: 'ভর্তি বিজ্ঞপ্তিতে প্রকাশ করা হবে',
+      applyUrl: 'https://admission.sust.edu.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/nonjv8wels',
+      examNote: '১ নভেম্বর ২০২৬-এর বিজ্ঞপ্তি অনুযায়ী পূর্বঘোষিত ২৬ ও ২৭ জানুয়ারি ২০২৭-এর পরিবর্তে পরীক্ষা ১৭ ও ১৮ জানুয়ারি ২০২৭ অনুষ্ঠিত হবে। ২৬ জানুয়ারি ঢাকা বিশ্ববিদ্যালয়ের সমাবর্তনের কারণে তারিখ এগিয়ে আনা হয়েছে। ইউনিটভিত্তিক তারিখ ও আবেদনের সময়সূচি এখনো ঘোষণা হয়নি।',
+      units: [
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান ও প্রকৌশল অনুষদভুক্ত বিভাগসমূহ', date: '2027-01-17T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: 'MCQ পদ্ধতি' },
+        { id: 'b', code: 'B', name: 'B Unit (বিজ্ঞান, মানবিক ও বাণিজ্য)', sub: 'সামাজিক বিজ্ঞান, ব্যবসায় প্রশাসন ও মানবিক বিভাগসমূহ', date: '2027-01-18T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: 'MCQ পদ্ধতি' }
+      ]
+    },
+    BUP: {
+      name: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)",
+      searchTerms: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস বিইউপি আর্মড ফোর্সেস মিরপুর ক্যান্টনমেন্ট Bangladesh University of Professionals BUP FASS FST FET FMS FSSS FBS BBA",
+      logo: "assets/logo/bup.png",
+      campusBg: "assets/background/bup.webp",
+      theme: {
+        dark:  { headerFrom: '#14532d', headerTo: '#0f172a', accent: '#10b981', accentLight: '#34d399', glow: 'rgba(16,185,129,0.2)' },
+        light: { headerFrom: '#166534', headerTo: '#14532d', accent: '#059669', accentLight: '#10b981', glow: 'rgba(5,150,105,0.14)' }
+      },
+      applyFrom: '2026-12-01T00:00:00',
+      applyTo: '2027-01-05T23:59:00',
+      applyStartText: '১ ডিসেম্বর ২০২৬',
+      applyEndText: '৫ জানুয়ারি ২০২৭',
+      applyWindowText: '১ ডিসেম্বর ২০২৬ থেকে ৫ জানুয়ারি ২০২৭',
+      admitCardText: '১১ জানুয়ারি ২০২৭ থেকে (যোগ্য তালিকা: ১০ জানুয়ারি ২০২৭)',
+      applyUrl: 'https://admission.bup.edu.bd/',
+      sourceUrl: 'https://www.bup.edu.bd/',
+      examNote: '১৭ নভেম্বর ২০২৬ তারিখের চূড়ান্ত ভর্তি বিজ্ঞপ্তি (স্নাতক ২০২৬-২০২৭): অনলাইনে আবেদন ১ ডিসেম্বর ২০২৬ থেকে ৫ জানুয়ারি ২০২৭ পর্যন্ত। যোগ্য প্রার্থীদের তালিকা প্রকাশ ১০ জানুয়ারি ২০২৭ এবং প্রবেশপত্র ডাউনলোড ১১ জানুয়ারি ২০২৭ থেকে। প্রতি অনুষদে আবেদন ফি ৳১,২০০ (তবে FST, FET ও FMS এই তিনটি অনুষদে আবেদনের জন্য শুধুমাত্র একটি আবেদন ফি ৳১,২০০ প্রযোজ্য)। সকল পরীক্ষা শুধুমাত্র ঢাকা সিটিতে MCQ পদ্ধতিতে অনুষ্ঠিত হবে (প্রতি ভুল উত্তরে ০.৫০ নম্বর কাটা যাবে এবং ইংরেজিতে ন্যূনতম ৪০% নম্বর পেতে হবে)। চূড়ান্ত মেধাতালিকা: MCQ ৫৫% + HSC ২৫% + SSC ২০%। হেল্প ডেস্ক: ০৯৬৬৬৭৯০৭৯০ (সকাল ৯:০০টা থেকে বিকেল ৫:০০টা)।',
+      units: [
+        { id: 'fass', code: 'FASS', name: 'Faculty of Arts and Social Sciences (FASS)', sub: 'ডেভেলপমেন্ট স্টাডিজ, ডিজাস্টার ম্যানেজমেন্ট, অর্থনীতি, ইংরেজি, লোকপ্রশাসন, সমাজবিজ্ঞান ও ইসলামিক স্টাডিজ', date: '2027-01-16T10:30:00', fee: '৳১,২০০', time: 'সকাল ১০:৩০টা - ১১:৩০টা', method: '১০০ নম্বরের MCQ (ইংরেজি ৪০, সাধারণ জ্ঞান ৪০, বাংলা ২০); যোগ্যতা: বিজ্ঞান ও ব্যবসায় শিক্ষা মোট জিপিএ ৮.০০, মানবিক ৭.৫০; কেন্দ্র: ঢাকা' },
+        { id: 'fst-fet-fms', code: 'FST + FET + FMS', name: 'FST + FET + FMS (Science, Engineering & Medical Studies)', sub: 'এনভায়রনমেন্টাল সায়েন্স; ICE, CSE, ডেটা সায়েন্স ও সাইবার সিকিউরিটি ইঞ্জিনিয়ারিং; B. Pharm', date: '2027-01-22T10:30:00', fee: '৳১,২০০ (তিন অনুষদে এক ফি)', time: 'সকাল ১০:৩০টা - ১১:৩০টা', method: 'একই ৬০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); FST/FMS: জীববিজ্ঞান ২০ আবশ্যিক + গণিত/পদার্থ/রসায়ন যেকোনো ২টি ২০×২=৪০; FET: গণিত ২০ ও পদার্থ ২০ আবশ্যিক + জীববিজ্ঞান/রসায়ন যেকোনো ১টি ২০; যোগ্যতা: বিজ্ঞান বিভাগে মোট জিপিএ ৯.০০; কেন্দ্র: ঢাকা' },
+        { id: 'fsss', code: 'FSSS', name: 'Faculty of Security and Strategic Studies (FSSS)', sub: 'আন্তর্জাতিক সম্পর্ক (IR), আইন (LLB), গণযোগাযোগ ও সাংবাদিকতা, পিস অ্যান্ড হিউম্যান রাইটস', date: '2027-01-22T15:30:00', fee: '৳১,২০০', time: 'বিকেল ৩:৩০টা - ৪:৩০টা', method: '১০০ নম্বরের MCQ (ইংরেজি ৪০, সাধারণ জ্ঞান ৪০, বাংলা ২০); যোগ্যতা: বিজ্ঞান জিপিএ ৮.৫০, ব্যবসায় শিক্ষা ও মানবিক ৮.০০; কেন্দ্র: ঢাকা' },
+        { id: 'fbs',  code: 'FBS',  name: 'Faculty of Business Studies (F&B, Mkt, AIS, Mgt)', sub: 'বিবিএ ইন ফিন্যান্স অ্যান্ড ব্যাংকিং, মার্কেটিং, অ্যাকাউন্টিং ও ম্যানেজমেন্ট স্টাডিজ', date: '2027-01-23T10:30:00', fee: '৳১,২০০', time: 'সকাল ১০:৩০টা - ১১:৩০টা', method: '৭৫ নম্বরের MCQ (ইংরেজি ২৫, সাধারণ জ্ঞান ১০, ব্যবসায় অনুষদ বিষয়ক ৪০ অথবা গণিত ও অ্যানালিটিক্যাল অ্যাবিলিটি ৪০); যোগ্যতা: বিজ্ঞান জিপিএ ৮.৫০, ব্যবসায় ৮.০০, মানবিক ৭.৫০; কেন্দ্র: ঢাকা' },
+        { id: 'bba',  code: 'BBA',  name: 'Faculty of Business Studies (BBA - General)', sub: 'বিবিএ জেনারেল প্রোগ্রাম', date: '2027-01-23T15:30:00', fee: '৳১,২০০', time: 'বিকেল ৩:৩০টা - ৪:৩০টা', method: '৭৫ নম্বরের MCQ (ইংরেজি ২৫, সাধারণ জ্ঞান ১০, গণিত ও অ্যানালিটিক্যাল অ্যাবিলিটি ৪০); যোগ্যতা: বিজ্ঞান জিপিএ ৮.৫০, ব্যবসায় ৮.০০, মানবিক ৭.৫০; কেন্দ্র: ঢাকা' }
+      ]
+    },
+    MIST: {
+      name: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (MIST)",
+      searchTerms: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি এমআইএসটি মিরপুর Military Institute of Science and Technology MIST",
+      logo: "assets/logo/mist.png",
+      campusBg: "assets/background/mist.webp",
+      theme: {
+        dark:  { headerFrom: '#14532d', headerTo: '#0f172a', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
+        light: { headerFrom: '#15803d', headerTo: '#14532d', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
+      },
+      applyFrom: '2027-01-05T10:00:00',
+      applyTo: '2027-01-21T23:59:00',
+      applyWindowText: '৫ জানুয়ারি ২০২৭ থেকে ২১ জানুয়ারি ২০২৭',
+      applyUrl: 'https://admission.mist.ac.bd/',
+      sourceUrl: 'https://thedailycampus.com/admission-updates/282948',
+      examNote: 'প্রকাশিত ভর্তি বিজ্ঞপ্তি অনুযায়ী যোগ্য প্রার্থীদের তালিকা প্রকাশ ২৫ জানুয়ারি ২০২৭। A ও B ইউনিটে যোগ্যতা: SSC ২০২৩/২০২৪ (চতুর্থ বিষয় ছাড়া জিপিএ কমপক্ষে ৪.০০) এবং HSC ২০২৫/২০২৬-তে উচ্চতর গণিত, পদার্থবিজ্ঞান ও রসায়নে মোট কমপক্ষে ১২.০০ (প্রতিটিতে কমপক্ষে ৩.৫০)। দ্বিতীয়বার ও সাপ্লিমেন্টারি পরীক্ষার্থীদের সুযোগ থাকছে; ২০২৫ সালে HSC উত্তীর্ণদের লিখিত পরীক্ষার নম্বর থেকে ৫% কাটা হবে।',
+      units: [
+        { id: 'c', code: 'C', name: 'Unit C (বিজ্ঞান)', sub: 'ম্যাথমেটিক্স অ্যান্ড ডেটা সায়েন্স, কেমিস্ট্রি অ্যান্ড ন্যানোসায়েন্স', date: '2027-02-05T10:00:00', fee: '৳১,১০০', time: 'সকাল ১০:০০টা - ১১:০০টা', method: 'লিখিত পরীক্ষা (১ ঘণ্টা); কেন্দ্র: ঢাকা' },
+        { id: 'a', code: 'A', name: 'Unit A (ইঞ্জিনিয়ারিং ও ইউআরপি)', sub: 'সিভিল, সিএসই, ইইই, মেকানিক্যাল, অ্যারোনটিক্যাল, নেভাল, বায়োমেডিক্যাল, নিউক্লিয়ারসহ প্রকৌশল ও ইউআরপি প্রোগ্রাম', date: '2027-02-06T09:00:00', fee: '৳১,৩০০', time: 'সকাল ৯:০০টা - দুপুর ১২:০০টা', method: 'লিখিত পরীক্ষা (৩ ঘণ্টা); কেন্দ্র: ঢাকা' },
+        { id: 'b', code: 'B', name: 'Unit B (আর্কিটেকচার)', sub: 'স্থাপত্য বিভাগ (A ইউনিটের পরীক্ষাতেও অংশ নিতে হবে)', date: '2027-02-06T14:00:00', fee: '৳১,৫০০ (A+B একত্রে)', time: 'দুপুর ২:০০টা - বিকেল ৪:০০টা', method: 'লিখিত ও অঙ্কন পরীক্ষা (২ ঘণ্টা); কেন্দ্র: ঢাকা' }
+      ]
+    },
+    AAUB: {
+      name: "অ্যাভিয়েশন অ্যান্ড অ্যারোস্পেস বিশ্ববিদ্যালয় (AAUB)",
+      searchTerms: "অ্যাভিয়েশন অ্যান্ড অ্যারোস্পেস বিশ্ববিদ্যালয় এভিয়েশন ইউনিভার্সিটি এইউবি লালমনিরহাট Aviation and Aerospace University Bangladesh AAUB BSMRAAU",
+      logo: "assets/logo/aaub.png",
+      campusBg: "assets/background/aaub.webp",
+      theme: {
+        dark:  { headerFrom: '#0369a1', headerTo: '#0f172a', accent: '#38bdf8', accentLight: '#7dd3fc', glow: 'rgba(56,189,248,0.16)' },
+        light: { headerFrom: '#0284c7', headerTo: '#0369a1', accent: '#0284c7', accentLight: '#38bdf8', glow: 'rgba(2,132,199,0.1)' }
+      },
+      applyWindowText: 'ভর্তি বিজ্ঞপ্তিতে প্রকাশ করা হবে',
+      applyUrl: 'https://aaub.edu.bd/content/admission-info',
+      sourceUrl: 'https://www.bhorerkagoj.net/admission/803385',
+      examNote: 'পূর্বঘোষিত ৫ ডিসেম্বর ২০২৬-এর পরিবর্তে ৩০ জানুয়ারি ২০২৭ তারিখে বিএএফ শাহীন কলেজ ঢাকা ও লালমনিরহাট ক্যাম্পাসে পরীক্ষা অনুষ্ঠিত হবে।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (B.Sc. in Aviation & Aerospace)', sub: 'অ্যারোস্পেস, অ্যাভিয়নিক্স ও এয়ারক্রাফট মেইনটেন্যান্স ইঞ্জিনিয়ারিং', date: '2027-01-30T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: 'লিখিত/MCQ পরীক্ষা; কেন্দ্র: ঢাকা ও লালমনিরহাট' }
+      ]
+    },
+    BUTEX: {
+      name: "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় (BUTEX)",
+      searchTerms: "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় বুটেক্স টেক্সটাইল ইউনিভার্সিটি Bangladesh University of Textiles BUTEX",
+      logo: "assets/logo/butex.png",
+      campusBg: "assets/background/butex.webp",
+      theme: {
+        dark:  { headerFrom: '#6a0a0a', headerTo: '#0f172a', accent: '#ef4444', accentLight: '#f87171', glow: 'rgba(239,68,68,0.16)' },
+        light: { headerFrom: '#991b1b', headerTo: '#6a0a0a', accent: '#dc2626', accentLight: '#ef4444', glow: 'rgba(220,38,38,0.1)' }
+      },
+      applyFrom: '2026-12-01T10:00:00',
+      applyTo: '2027-01-10T23:59:00',
+      applyWindowText: '১ ডিসেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ১০ জানুয়ারি ২০২৭ (রাত ১১:৫৯টা)',
+      applyUrl: 'http://but.teletalk.com.bd/',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/a3ujgzdwfw',
+      examNote: '১৯ নভেম্বর ২০২৬ প্রকাশিত ভর্তি বিজ্ঞপ্তি: ১১টি বিভাগে মোট ৬৩০টি আসন। যোগ্যতা: SSC ও HSC (বিজ্ঞান) উভয়ে পৃথকভাবে জিপিএ কমপক্ষে ৪.০০; HSC-তে গণিত, পদার্থবিজ্ঞান, রসায়ন ও ইংরেজিতে মোট জিপিএ ১৬.৫০ (প্রতিটিতে কমপক্ষে ৩.৫০)। লিখিত পরীক্ষার যোগ্য ১৪,০০০ প্রার্থীর তালিকা প্রকাশ ১৫ জানুয়ারি ২০২৭; প্রবেশপত্র ডাউনলোড ১৭-২৪ জানুয়ারি। ফল প্রকাশের সম্ভাব্য তারিখ ১৫ ফেব্রুয়ারি। সাপ্লিমেন্টারি পরীক্ষার্থীদেরও আবেদনের সুযোগ থাকছে।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'বিএসসি ইন টেক্সটাইল ইঞ্জিনিয়ারিং ভর্তি পরীক্ষা', sub: '১১টি বিভাগ (৬৩০ আসন)', date: '2027-01-29T10:00:00', fee: '৳৩০০ (প্রাথমিক আবেদন) + ৳১,২০০ (যোগ্য প্রার্থীদের প্রবেশপত্র)', time: 'সকাল ১০:০০টা - দুপুর ১২:০০টা', method: '২০০ নম্বরের লিখিত পরীক্ষা (গণিত ৬০, পদার্থবিজ্ঞান ৬০, রসায়ন ৬০, ইংরেজি ২০); কেন্দ্র: ঢাকা' }
+      ]
+    },
+    HSTU: {
+      name: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)",
+      searchTerms: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় হাবিপ্রবি দিনাজপুর ইউনিভার্সিটি Hajee Mohammad Danesh Science and Technology University HSTU",
+      logo: "assets/logo/hstu.png",
+      campusBg: "assets/background/hstu.webp",
+      theme: {
+        dark:  { headerFrom: '#0e7490', headerTo: '#0f172a', accent: '#22c55e', accentLight: '#4ade80', glow: 'rgba(34,197,94,0.16)' },
+        light: { headerFrom: '#0891b2', headerTo: '#0e7490', accent: '#16a34a', accentLight: '#22c55e', glow: 'rgba(22,163,74,0.1)' }
+      },
+      applyWindowText: 'ভর্তি বিজ্ঞপ্তিতে প্রকাশ করা হবে',
+      applyUrl: 'https://hstu.ac.bd/admission/index',
+      sourceUrl: 'https://www.prothomalo.com/education/admission/xdvakcx8op',
+      examNote: '২৪ জানুয়ারি থেকে ২৮ জানুয়ারি ২০২৭ পর্যন্ত নিজস্ব ব্যবস্থাপনায় দিনাজপুর ক্যাম্পাসে ভর্তি পরীক্ষা অনুষ্ঠিত হবে।',
+      units: [
+        { id: 'a', code: 'A', name: 'A Unit', sub: 'ইউনিটভিত্তিক বিভাগ ও তারিখ বিস্তারিত বিজ্ঞপ্তিতে প্রকাশ করা হবে', date: '2027-01-24T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: '২৪ থেকে ২৮ জানুয়ারি ২০২৭ (শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ বিজ্ঞপ্তিতে প্রকাশ করা হবে)', method: 'MCQ পদ্ধতি (আর্কিটেকচারে অঙ্কনসহ); কেন্দ্র: হাবিপ্রবি ক্যাম্পাস, দিনাজপুর' },
+        { id: 'b', code: 'B', name: 'B Unit', sub: 'ইউনিটভিত্তিক বিভাগ ও তারিখ বিস্তারিত বিজ্ঞপ্তিতে প্রকাশ করা হবে', date: '2027-01-24T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: '২৪ থেকে ২৮ জানুয়ারি ২০২৭ (শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ বিজ্ঞপ্তিতে প্রকাশ করা হবে)', method: 'MCQ পদ্ধতি (আর্কিটেকচারে অঙ্কনসহ); কেন্দ্র: হাবিপ্রবি ক্যাম্পাস, দিনাজপুর' },
+        { id: 'c', code: 'C', name: 'C Unit', sub: 'ইউনিটভিত্তিক বিভাগ ও তারিখ বিস্তারিত বিজ্ঞপ্তিতে প্রকাশ করা হবে', date: '2027-01-24T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: '২৪ থেকে ২৮ জানুয়ারি ২০২৭ (শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ বিজ্ঞপ্তিতে প্রকাশ করা হবে)', method: 'MCQ পদ্ধতি (আর্কিটেকচারে অঙ্কনসহ); কেন্দ্র: হাবিপ্রবি ক্যাম্পাস, দিনাজপুর' },
+        { id: 'd', code: 'D', name: 'D Unit', sub: 'ইউনিটভিত্তিক বিভাগ ও তারিখ বিস্তারিত বিজ্ঞপ্তিতে প্রকাশ করা হবে', date: '2027-01-24T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: '২৪ থেকে ২৮ জানুয়ারি ২০২৭ (শিফটভিত্তিক; ইউনিটভিত্তিক চূড়ান্ত তারিখ বিজ্ঞপ্তিতে প্রকাশ করা হবে)', method: 'MCQ পদ্ধতি (আর্কিটেকচারে অঙ্কনসহ); কেন্দ্র: হাবিপ্রবি ক্যাম্পাস, দিনাজপুর' }
+      ]
+    },
+    BMU: {
+      name: "বাংলাদেশ মেরিটাইম বিশ্ববিদ্যালয় (BMU)",
+      searchTerms: "বাংলাদেশ মেরিটাইম বিশ্ববিদ্যালয় মেরিটাইম ইউনিভার্সিটি বিএমইউ Bangladesh Maritime University BMU BSMRMU",
+      logo: "assets/logo/bmu.png",
+      campusBg: "assets/background/bmu.webp",
+      theme: {
+        dark:  { headerFrom: '#1e3a5f', headerTo: '#091526', accent: '#06b6d4', accentLight: '#22d3ee', glow: 'rgba(6,182,212,0.16)' },
+        light: { headerFrom: '#0284c7', headerTo: '#1e3a5f', accent: '#0891b2', accentLight: '#06b6d4', glow: 'rgba(8,145,178,0.1)' }
+      },
+      applyFrom: '2026-12-05T00:00:00',
+      applyTo: '2026-12-31T23:59:00',
+      applyWindowText: '৫ ডিসেম্বর ২০২৬ থেকে ৩১ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      admitCardText: '১৭–২৮ জানুয়ারি ২০২৭',
+      applyUrl: 'https://applyonline.bmu.edu.bd/',
+      sourceUrl: 'https://thedailycampus.com/admission-updates/284085',
+      examNote: '২৬ নভেম্বর ২০২৬ প্রকাশিত ভর্তি বিজ্ঞপ্তি অনুযায়ী অনলাইনে আবেদন ৫–৩১ ডিসেম্বর ২০২৬ (applyonline.bmu.edu.bd), প্রবেশপত্র ডাউনলোড ১৭–২৮ জানুয়ারি ২০২৭। আগের ঘোষণার ২৯–৩০ ডিসেম্বরের পরিবর্তে পরীক্ষা হবে ২৯ ও ৩০ জানুয়ারি ২০২৭। যোগ্যতা: SSC ২০২৩/২০২৪ ও HSC ২০২৫/২০২৬; FEOS ও FET অনুষদে বিজ্ঞান বিভাগ থেকে পৃথকভাবে ন্যূনতম GPA ৩.৫০ ও মোট ৭.৫০, FMGP ও FSA অনুষদে যেকোনো বিভাগ থেকে পৃথকভাবে ন্যূনতম GPA ৩.০০ ও মোট ৭.০০ (সব বিষয়ে ন্যূনতম B গ্রেড)। মেধাতালিকা: MCQ ৭০% + HSC ২০% + SSC ১০%। কেন্দ্র: ঢাকা, চট্টগ্রাম, রংপুর, খুলনা ও রাজশাহী। ক্লাস শুরুর সম্ভাব্য সময় মে ২০২৭।',
+      units: [
+        { id: 'feos', code: 'FEOS', name: 'Faculty of Earth and Ocean Science (FEOS)', sub: 'বিএসসি (অনার্স) ইন ওশানোগ্রাফি ও ফিশারিজ', date: '2027-01-29T10:00:00', fee: '৳৯০০ (প্রতি অনুষদ)', time: 'সকাল ১০:০০টা - ১১:৩০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (৯০ মিনিট: গণিত ২৫, পদার্থবিজ্ঞান ২৫, জীববিজ্ঞান ২৫, রসায়ন ২৫; প্রতি ভুলে ০.২৫ কাটা); কেন্দ্র: ঢাকা, চট্টগ্রাম, রংপুর, খুলনা ও রাজশাহী' },
+        { id: 'fet', code: 'FET', name: 'Faculty of Engineering and Technology (FET)', sub: 'বিএসসি ইন নেভাল আর্কিটেকচার অ্যান্ড অফশোর ইঞ্জিনিয়ারিং', date: '2027-01-29T15:00:00', fee: '৳৯০০ (প্রতি অনুষদ)', time: 'বিকাল ৩:০০টা - ৪:৩০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (৯০ মিনিট: ইংরেজি ২৫, পদার্থবিজ্ঞান ২৫, গণিত ২৫, রসায়ন ২৫; প্রতি ভুলে ০.২৫ কাটা); কেন্দ্র: ঢাকা, চট্টগ্রাম, রংপুর, খুলনা ও রাজশাহী' },
+        { id: 'fmgp', code: 'FMGP', name: 'Faculty of Maritime Governance and Policy (FMGP)', sub: 'এলএলবি (অনার্স) ইন মেরিটাইম ল', date: '2027-01-30T10:00:00', fee: '৳৯০০ (প্রতি অনুষদ)', time: 'সকাল ১০:০০টা - ১১:৩০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (৯০ মিনিট: ইংরেজি ২৫, বাংলা ২৫, সাধারণ জ্ঞান ২৫, Analytical Ability ও Critical Reasoning ২৫; প্রতি ভুলে ০.২৫ কাটা); কেন্দ্র: ঢাকা, চট্টগ্রাম, রংপুর, খুলনা ও রাজশাহী' },
+        { id: 'fsa', code: 'FSA', name: 'Faculty of Shipping Administration (FSA)', sub: 'বিবিএ ইন পোর্ট ম্যানেজমেন্ট অ্যান্ড লজিস্টিকস', date: '2027-01-30T15:00:00', fee: '৳৯০০ (প্রতি অনুষদ)', time: 'বিকাল ৩:০০টা - ৪:৩০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (৯০ মিনিট: ইংরেজি ২৫, গণিত (SSC সিলেবাস) ২৫, সাধারণ জ্ঞান ২৫, Analytical Ability ও Critical Reasoning ২৫; প্রতি ভুলে ০.২৫ কাটা); কেন্দ্র: ঢাকা, চট্টগ্রাম, রংপুর, খুলনা ও রাজশাহী' }
+      ]
+    },
+    GST: {
+      name: "জিএসটি গুচ্ছ ভর্তি পরীক্ষা (GST)",
+      searchTerms: "জিএসটি গুচ্ছ গুচ্ছ ভর্তি পরীক্ষা সাধারণ ও প্রযুক্তি গুচ্ছ GST Cluster Admission IU MBSTU PSTU NSTU JKKNIU JUST PUST BRUR",
+      logo: "assets/logo/gst.png",
+      campusBg: "assets/background/gst.webp",
+      theme: {
+        dark:  { headerFrom: '#312e81', headerTo: '#0f172a', accent: '#818cf8', accentLight: '#a5b4fc', glow: 'rgba(129,140,248,0.16)' },
+        light: { headerFrom: '#4338ca', headerTo: '#312e81', accent: '#4f46e5', accentLight: '#6366f1', glow: 'rgba(79,70,229,0.1)' }
+      },
+      applyFrom: '2026-12-09T00:00:00',
+      applyTo: '2026-12-30T23:59:00',
+      applyWindowText: '৯ ডিসেম্বর ২০২৬ থেকে ৩০ ডিসেম্বর ২০২৬ (প্রাথমিক সিদ্ধান্ত)',
+      applyUrl: 'https://gstadmission.ac.bd/',
+      sourceUrl: 'https://dailysangram.com/bangladesh/education-campus/0TQrmBAs65RKBBuu/',
+      examNote: '১ ডিসেম্বর ২০২৬ উপাচার্যদের সভার প্রাথমিক সিদ্ধান্ত অনুযায়ী গুচ্ছভুক্ত ২৪ বিশ্ববিদ্যালয়ে আবেদন ৯ থেকে ৩০ ডিসেম্বর ২০২৬; বিস্তারিত বিজ্ঞপ্তি শিগগিরই প্রকাশ করা হবে। পরীক্ষা: ১৯ মার্চ ২০২৭ B ইউনিট, ২০ মার্চ C ও D ইউনিট, ২৭ মার্চ A ইউনিট।',
+      units: [
+        { id: 'b', code: 'B', name: 'B Unit (মানবিক)', sub: 'কলা, সামাজিক বিজ্ঞান ও আইন অনুষদ', date: '2027-03-19T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,৫০০)', time: 'বেলা ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: গুচ্ছভুক্ত বিশ্ববিদ্যালয় ক্যাম্পাস' },
+        { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2027-03-20T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,৫০০)', time: 'বেলা ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: গুচ্ছভুক্ত বিশ্ববিদ্যালয় ক্যাম্পাস' },
+        { id: 'd', code: 'D', name: 'D Unit (স্থাপত্য / চারুকলা)', sub: 'বিশেষায়িত অঙ্কন পরীক্ষা', date: '2027-03-20T15:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'বিকেল ৩:০০টা - ৪:০০টা', method: 'ব্যবহারিক / অঙ্কন পরীক্ষা' },
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, জীববিজ্ঞান ও প্রকৌশল অনুষদ', date: '2027-03-27T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,৫০০)', time: 'বেলা ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: গুচ্ছভুক্ত বিশ্ববিদ্যালয় ক্যাম্পাস' }
+      ]
+    },
+    ACAS: {
+      name: "কৃষি গুচ্ছ (ACAS)",
+      searchTerms: "কৃষি গুচ্ছ কৃষি বিশ্ববিদ্যালয় শেরেবাংলা কৃষি বাকৃবি শেকৃবি Agriculture Cluster ACAS BAU SAU GAU CVASU",
+      logo: "assets/logo/acas.png",
+      campusBg: "assets/background/acas.webp",
+      theme: {
+        dark:  { headerFrom: '#064e3b', headerTo: '#0f172a', accent: '#10b981', accentLight: '#34d399', glow: 'rgba(16,185,129,0.16)' },
+        light: { headerFrom: '#047857', headerTo: '#064e3b', accent: '#059669', accentLight: '#10b981', glow: 'rgba(5,150,105,0.1)' }
+      },
+      applyFrom: '2026-11-25T00:00:00',
+      applyTo: '2026-12-15T23:59:00',
+      applyWindowText: '২৫ নভেম্বর ২০২৬ থেকে ১৫ ডিসেম্বর ২০২৬',
+      applyUrl: 'https://acas.edu.bd/',
+      sourceUrl: 'https://www.mzamin.com/article/61694',
+      examNote: '১৯ নভেম্বর ২০২৬ কেন্দ্রীয় ভর্তি কমিটির বিজ্ঞপ্তি (নেতৃত্বে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়): ৯টি বিশ্ববিদ্যালয়ে মোট ৩,৭৯৫টি আসন। যোগ্যতা: SSC ২০২২/২০২৩/২০২৪ ও HSC ২০২৫/২০২৬ (বিজ্ঞান বিভাগ), উভয় পরীক্ষায় চতুর্থ বিষয়সহ পৃথকভাবে ন্যূনতম জিপিএ ৪.০০ এবং মোট জিপিএ কমপক্ষে ৮.০০ (এবার শর্ত শিথিল করা হয়েছে)। উপাচার্যদের সভায় ২ জানুয়ারি ২০২৭ তারিখে পরীক্ষা নেওয়ার সিদ্ধান্ত বহাল রাখা হয়েছে। কেন্দ্র: ৯টি কৃষি বিশ্ববিদ্যালয় (আবেদনকারীর পছন্দক্রম অনুযায়ী)।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (৯টি কৃষি বিশ্ববিদ্যালয়)', sub: 'কৃষি, ভেটেরিনারি, ফিশারিজ ও অ্যানিম্যাল হাজবেন্ড্রি', date: '2027-01-02T11:00:00', fee: '৳১,৬০০ (+ লেনদেন ফি)', time: 'বেলা ১১:০০টা - দুপুর ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা: জীববিজ্ঞান ৩০ [প্রাণিবিজ্ঞান ১৫ + উদ্ভিদবিজ্ঞান ১৫], পদার্থবিজ্ঞান ২০, রসায়ন ২০, গণিত ২০, ইংরেজি ১০; প্রতি ভুল উত্তরে ০.২৫ কাটা)' }
+      ]
+    },
+    RUET: {
+      name: "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (RUET)",
+      searchTerms: "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় রুয়েট রাজশাহী ইঞ্জিনিয়ারিং Rajshahi University of Engineering and Technology RUET",
+      logo: "assets/logo/ruet.png",
+      campusBg: "assets/background/ruet.webp",
+      theme: {
+        dark:  { headerFrom: '#1e3a8a', headerTo: '#064e3b', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
+        light: { headerFrom: '#1d4ed8', headerTo: '#047857', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
+      },
+      applyFrom: '2026-12-12T00:00:00',
+      applyTo: '2027-01-07T23:59:00',
+      applyWindowText: '১২ ডিসেম্বর ২০২৬ থেকে ৭ জানুয়ারি ২০২৭',
+      applyUrl: 'https://admission.ruet.ac.bd/',
+      sourceUrl: 'https://bangla.bdnews24.com/samagrabangladesh/uhredg32ur',
+      examNote: '২৫ নভেম্বর ২০২৬ স্টিয়ারিং কমিটির সভার সিদ্ধান্ত: আবেদন ১২ ডিসেম্বর ২০২৬ থেকে ৭ জানুয়ারি ২০২৭ পর্যন্ত admission.ruet.ac.bd-তে; পরীক্ষা ২৮ জানুয়ারি ২০২৭ (আগের ১৪ জানুয়ারি থেকে পিছিয়ে)। ১,২৩৫টি আসনের বিপরীতে বাছাইকৃত সর্বোচ্চ ১৮,০০০ শিক্ষার্থী পরীক্ষায় অংশ নেবে। যোগ্যতা: SSC ২০২৩/২০২৪ (ন্যূনতম জিপিএ ৪.০০) ও HSC ২০২৬; HSC-তে গণিত, পদার্থবিজ্ঞান ও রসায়নে মোট জিপিএ কমপক্ষে ১৩.০০ (প্রতিটিতে কমপক্ষে ৪.০০)।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (ক ও খ গ্রুপ)', sub: 'ইঞ্জিনিয়ারিং, ইউআরপি ও স্থাপত্য', date: '2027-01-28T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: 'এক ধাপে সম্পূর্ণ MCQ পরীক্ষা (স্থাপত্যে অঙ্কনসহ); কেন্দ্র: রুয়েট ক্যাম্পাস (রাজশাহী) ও বুয়েট (ঢাকা), অভিন্ন প্রশ্নপত্র' }
+      ]
+    },
+    CUET: {
+      name: "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (CUET)",
+      searchTerms: "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় চুয়েট চট্টগ্রাম ইঞ্জিনিয়ারিং Chittagong University of Engineering and Technology CUET",
+      logo: "assets/logo/cuet.png",
+      campusBg: "assets/background/cuet.webp",
+      theme: {
+        dark:  { headerFrom: '#1e3a8a', headerTo: '#0f172a', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.16)' },
+        light: { headerFrom: '#1d4ed8', headerTo: '#1e3a8a', accent: '#b45309', accentLight: '#d97706', glow: 'rgba(180,83,9,0.1)' }
+      },
+      applyWindowText: 'চূড়ান্ত সার্কুলার অপেক্ষমাণ',
+      applyUrl: 'https://cuet.ac.bd/admission',
+      sourceUrl: 'https://www.shikkhaweb.com/admission/bd/ckruet/2026-27',
+      examNote: 'মোট ৯২০টি সাধারণ এবং ১১টি সংরক্ষিত আসনের বিপরীতে ক (ইঞ্জিনিয়ারিং ও বিইউআরপি) এবং খ (স্থাপত্য) গ্রুপের ভর্তি পরীক্ষা অনুষ্ঠিত হবে।',
+      units: [
+        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (সম্ভাব্য)', sub: '২০২৬-২৭ শিক্ষাবর্ষ (৯৩১ আসন)', date: '2027-01-23T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা (সম্ভাব্য)', method: 'লিখিত/MCQ ও অঙ্কন (সার্কুলারে চূড়ান্ত হবে)' }
+      ]
+    },
+    MED: {
+      name: "মেডিকেল ও ডেন্টাল (MBBS & BDS)",
+      searchTerms: "মেডিকেল ভর্তি পরীক্ষা ডেন্টাল ভর্তি পরীক্ষা এমবিবিএস বিডিএস ঢাকা মেডিকেল Medical Admission Dental Admission MBBS BDS DGME DMC",
+      logo: "assets/logo/med.png",
+      campusBg: "assets/background/med.webp",
+      theme: {
+        dark:  { headerFrom: '#0f4c5c', headerTo: '#0f172a', accent: '#14b8a6', accentLight: '#2dd4bf', glow: 'rgba(20,184,166,0.16)' },
+        light: { headerFrom: '#0f766e', headerTo: '#0f4c5c', accent: '#0d9488', accentLight: '#14b8a6', glow: 'rgba(13,148,136,0.1)' }
+      },
+      applyFrom: '2026-11-25T18:30:00',
+      applyTo: '2026-12-03T23:59:00',
+      feeTo: '2026-12-04T23:59:00',
+      applyWindowText: '২৫ নভেম্বর ২০২৬ (সন্ধ্যা ৬:৩০টা) থেকে ৩ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা); ফি জমা ৪ ডিসেম্বর রাত ১১:৫৯টা পর্যন্ত',
+      applyUrl: 'https://dgme.teletalk.com.bd/',
+      sourceUrl: 'https://www.bd-pratidin.com/campus-online/2026/11/25/1330865',
+      examNote: '২৫ নভেম্বর ২০২৬ স্বাস্থ্য শিক্ষা অধিদপ্তরের বিজ্ঞপ্তি: সরকারি মেডিকেল কলেজে MBBS আসন ৫,২৭০টি। যোগ্যতা: বাংলাদেশের নাগরিক, HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০। প্রবেশপত্র ডাউনলোড ১৪-১৭ ডিসেম্বর; হাজিরা সিট ১৫-১৭ ডিসেম্বর। ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করায় পরীক্ষা পূর্বঘোষিত সূচিতেই (১৮ ডিসেম্বর) অনুষ্ঠিত হবে।',
+      units: [
+        { id: 'mbbs', code: 'MBBS', name: 'এমবিবিএস ও বিডিএস সমন্বিত ভর্তি পরীক্ষা', sub: 'সকল সরকারি ও বেসরকারি মেডিকেল এবং ডেন্টাল কলেজ', date: '2026-12-18T10:00:00', fee: '৳১,০০০ (শুধু প্রিপেইড টেলিটক)', time: 'সকাল ১০:০০টা - ১১:১৫টা', method: '১০০ নম্বরের MCQ (১ ঘণ্টা ১৫ মিনিট: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থ ২০, ইংরেজি ১৫, সাধারণ জ্ঞান ১০; প্রতি ভুলে ০.২৫ কাটা)' }
+      ]
+    },
+    AFMC: {
+      name: "আর্মড ফোর্সেস ও আর্মি-নেভি মেডিকেল (AFMC)",
+      searchTerms: "আর্মড ফোর্সেস মেডিকেল কলেজ এএফএমসি আর্মি মেডিকেল কলেজ নেভি মেডিকেল কলেজ সেনাবাহিনী মেডিকেল Armed Forces Medical College AFMC Army Medical College AMC Navy Medical College",
+      logo: "assets/logo/afmc.png",
+      campusBg: "assets/background/med.webp",
+      theme: {
+        dark:  { headerFrom: '#14532d', headerTo: '#0f172a', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
+        light: { headerFrom: '#15803d', headerTo: '#14532d', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
+      },
+      applyFrom: '2026-11-29T12:00:00',
+      applyTo: '2027-01-04T23:59:00',
+      applyWindowText: '২৯ নভেম্বর ২০২৬ (দুপুর ১২টা) থেকে ৪ জানুয়ারি ২০২৭ (রাত ১১:৫৯টা); ফি আবেদনের পরবর্তী ২৪ ঘণ্টার মধ্যে',
+      applyUrl: 'https://afmc.teletalk.com.bd/',
+      sourceUrl: 'https://afmc.edu.bd/upload/FileUpload/1795701753.pdf',
+      examNote: '২৬ নভেম্বর ২০২৬ আর্মড ফোর্সেস মেডিকেল কলেজের বিজ্ঞপ্তি: AFMC-এর ২৯তম ব্যাচ, পাঁচটি আর্মি মেডিকেল কলেজের ১৩তম ব্যাচ ও নেভি মেডিকেল কলেজ, চট্টগ্রামের ২য় ব্যাচে অভিন্ন প্রক্রিয়ায় ক্যাডেট হিসেবে ভর্তি। যোগ্যতা: HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০ (ক্ষুদ্র নৃগোষ্ঠী ও পার্বত্য জেলার অ-ক্ষুদ্র নৃগোষ্ঠীর ক্ষেত্রে মোট জিপিএ ৮.০০, কোনো একক পরীক্ষায় ৩.০০-এর কম নয়); ১ জুলাই ২০২৬ তারিখে বয়স সর্বোচ্চ ২০ বছর। প্রবেশপত্র ডাউনলোড ১২-১৫ জানুয়ারি ২০২৭। HSC ২০২৫-এ উত্তীর্ণদের মোট নম্বর থেকে ৩ এবং ২০২৫-২৬ শিক্ষাবর্ষে সরকারি মেডিকেল/ডেন্টালে ভর্তি হওয়াদের ৫ নম্বর কাটা হবে। এটি DGME-এর MBBS/BDS পরীক্ষা থেকে আলাদা ভর্তি প্রক্রিয়া।',
+      units: [
+        { id: 'mbbs', code: 'MBBS', name: 'এমবিবিএস ভর্তি পরীক্ষা (AFMC, আর্মি ও নেভি মেডিকেল)', sub: 'AFMC (ঢাকা), ৫টি আর্মি মেডিকেল কলেজ ও নেভি মেডিকেল কলেজ, চট্টগ্রাম', date: '2027-01-15T10:00:00', fee: '৳১,০০০ (শুধু প্রিপেইড টেলিটক, আবেদনের ২৪ ঘণ্টার মধ্যে)', time: 'সকাল ১০:০০টা - ১১:১৫টা', method: '১০০ নম্বরের MCQ (১ ঘণ্টা ১৫ মিনিট: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থ ১৫, ইংরেজি ১৫, সাধারণ জ্ঞান/পেশাগত প্রবণতা/মানবিক গুণাবলি ১৫; প্রতি ভুল উত্তরে ০.২৫ কাটা, পাস নম্বর ৪০); মেধাতালিকা মোট ২০০ নম্বরে (MCQ ১০০ + HSC জিপিএ ৬০ + SSC জিপিএ ৪০)' }
+      ]
+    }
+  };
+
+  const APP_VERSION = 'v20';
+  if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
+    safeClearPrefix('vc_');
+    safeSetStorage('vc_appVersion', APP_VERSION);
+  }
+
+  function getUniFromPath() {
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    if (!seg) return null;
+    const key = Object.keys(UNIVERSITIES).find(k => k.toLowerCase() === seg.toLowerCase());
+    return key || null;
+  }
+
+  function getUnitCodeFromHash() {
+    const h = decodeURIComponent(location.hash.replace('#', ''));
+    return h || null;
+  }
+
+  function updateURL() {
+    const uni = UNIVERSITIES[currentUni];
+    const unit = uni.units.find(u => u.id === currentUnitId);
+    const newUrl = '/' + currentUni + (unit ? '#' + unit.code : '');
+    const currentFull = location.pathname + location.hash;
+    if (currentFull !== newUrl) {
+      try { history.replaceState(null, '', newUrl); } catch (e) {}
+    }
+  }
+
+  let currentUni = getUniFromPath();
+  const uniCameFromUrl = !!currentUni;
+  if (!currentUni) {
+    currentUni = safeGetStorage('vc_uni');
+    if (!currentUni || !UNIVERSITIES[currentUni]) currentUni = 'DU';
+  }
+
+  let currentUnitId = null;
+  if (uniCameFromUrl) {
+    const hashCode = getUnitCodeFromHash();
+    if (hashCode) {
+      const found = UNIVERSITIES[currentUni].units.find(u => u.code.toLowerCase() === hashCode.toLowerCase());
+      if (found) currentUnitId = found.id;
+    }
+  }
+
+  function getStatus(dateStr, now) {
+    const d = new Date(dateStr), diff = d - now;
+    if (diff < 0) return { status: 'passed' };
+    return {
+      status: 'upcoming',
+      days: Math.floor(diff / 86400000),
+      hours: Math.floor((diff % 86400000) / 3600000),
+      minutes: Math.floor((diff % 3600000) / 60000),
+      seconds: Math.floor((diff % 60000) / 1000)
+    };
+  }
+
+  function monthsAndDays(now, target) {
+    let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+    let days = target.getDate() - now.getDate();
+    if (days < 0) {
+      months -= 1;
+      const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+      days += prevMonthLastDay;
+    }
+    if (months < 0) months = 0;
+    if (days < 0) days = 0;
+    return { months, days };
+  }
+
+  /* Custom Searchable Dropdown Logic */
+  const dropdownBtn = document.getElementById('uniDropdownBtn');
+  const dropdownMenu = document.getElementById('uniDropdownMenu');
+  const searchInput = document.getElementById('uniSearchInput');
+  const searchClear = document.getElementById('uniSearchClear');
+  const optionsList = document.getElementById('uniOptionsList');
+  let dropdownOpen = false;
+
+  function renderDropdownOptions(query) {
+    const q = (query || '').trim().toLowerCase();
+    searchClear.classList.toggle('visible', q.length > 0);
+    const keys = Object.keys(UNIVERSITIES).filter(key => {
+      if (!q) return true;
+      const u = UNIVERSITIES[key];
+      const haystack = (key + ' ' + u.name + ' ' + (u.searchTerms || '')).toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (!keys.length) {
+      optionsList.innerHTML = `<div class="dropdown-empty">কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি</div>`;
+      return;
+    }
+
+    optionsList.innerHTML = keys.map(key => {
+      const u = UNIVERSITIES[key];
+      const active = key === currentUni ? 'active' : '';
+      return `
+        <div class="dropdown-option ${active}" data-key="${key}">
+          <span>${u.name}</span>
+          <span class="dropdown-opt-code">${key}</span>
+        </div>`;
+    }).join('');
+
+    optionsList.querySelectorAll('.dropdown-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const picked = opt.getAttribute('data-key');
+        closeDropdown();
+        if (picked && picked !== currentUni) {
+          currentUni = picked;
+          currentUnitId = null;
+          refresh(true);
+        }
+      });
+    });
+  }
+
+  function openDropdown() {
+    dropdownOpen = true;
+    dropdownBtn.classList.add('open');
+    dropdownBtn.setAttribute('aria-expanded', 'true');
+    dropdownMenu.classList.add('open');
+    searchInput.value = '';
+    renderDropdownOptions('');
+    setTimeout(() => searchInput.focus(), 40);
+  }
+
+  function closeDropdown() {
+    dropdownOpen = false;
+    dropdownBtn.classList.remove('open');
+    dropdownBtn.setAttribute('aria-expanded', 'false');
+    dropdownMenu.classList.remove('open');
+  }
+
+  dropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (dropdownOpen) closeDropdown();
+    else openDropdown();
+  });
+
+  searchInput.addEventListener('input', () => {
+    renderDropdownOptions(searchInput.value);
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDropdown();
+    } else if (e.key === 'Enter') {
+      const first = optionsList.querySelector('.dropdown-option');
+      if (first) first.click();
+    }
+  });
+
+  searchClear.addEventListener('click', (e) => {
+    e.stopPropagation();
+    searchInput.value = '';
+    renderDropdownOptions('');
+    searchInput.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (dropdownOpen && !document.getElementById('customDropdownWrap').contains(e.target)) {
+      closeDropdown();
+    }
+  });
+
+  function getUniShortName(key, uni) {
+    if (key === 'MED') return 'MED';
+    const match = String(uni.name || '').match(/\(([^)]+)\)\s*$/);
+    return match ? match[1].trim() : key;
+  }
+
+  function getUniFullName(uni) {
+    return String(uni.name || '').replace(/\s*\([^)]+\)\s*$/, '').trim();
+  }
+
+  function populateUniSelect() {
+    const uni = UNIVERSITIES[currentUni];
+    document.getElementById('uniTriggerFull').textContent = uni.name;
+    document.getElementById('uniTriggerShort').textContent = getUniShortName(currentUni, uni);
+    document.getElementById('uniTriggerTiny').textContent = getUniFullName(uni);
+    renderDropdownOptions(searchInput.value);
+
+    const logo = document.getElementById('uniLogo');
+    logo.style.display = 'none';
+    logo.src = uni.logo;
+    logo.alt = uni.name;
+  }
+
+  function applyTheme() {
+    const mode = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const theme = UNIVERSITIES[currentUni].theme[mode];
+    const root = document.documentElement.style;
+    root.setProperty('--header-from', theme.headerFrom);
+    root.setProperty('--header-to', theme.headerTo);
+    root.setProperty('--accent-blue', theme.accent);
+    root.setProperty('--accent-blue-light', theme.accentLight);
+    root.setProperty('--accent-glow', theme.glow);
+  }
+
+  let campusBgToken = 0;
+  function applyCampusBackground() {
+    const uni = UNIVERSITIES[currentUni];
+    const el = document.getElementById('headerBgImage');
+    const token = ++campusBgToken;
+    if (!uni.campusBg) {
+      el.style.opacity = '0';
+      el.style.backgroundImage = '';
+      return;
+    }
+    const img = new Image();
+    img.onload = function () {
+      if (token !== campusBgToken) return;
+      el.style.backgroundImage = `url('${uni.campusBg}')`;
+      el.style.opacity = '0.42';
+    };
+    img.onerror = function () {
+      if (token !== campusBgToken) return;
+      el.style.opacity = '0';
+      el.style.backgroundImage = '';
+    };
+    img.src = uni.campusBg;
+  }
+
+  function ensureValidUnit() {
+    const units = UNIVERSITIES[currentUni].units;
+    if (!currentUnitId || !units.find(u => u.id === currentUnitId)) {
+      const savedUnit = safeGetStorage('vc_unit_' + currentUni);
+      if (savedUnit && units.find(u => u.id === savedUnit)) {
+        currentUnitId = savedUnit;
+      } else {
+        const now = new Date();
+        const upcoming = units.find(u => getStatus(u.date, now).status === 'upcoming');
+        currentUnitId = upcoming ? upcoming.id : units[0].id;
+      }
+    }
+  }
+
+  /* Separate Application Deadline Countdown Bar */
+  function renderDeadlineBar() {
+    const uni = UNIVERSITIES[currentUni];
+    const bar = document.getElementById('appDeadlineBar');
+    if (!uni.applyTo && !uni.applyFrom) {
+      bar.classList.remove('visible');
+      bar.innerHTML = '';
+      return;
+    }
+
+    const now = new Date();
+    let label = '';
+    let timerText = '';
+    let dotClass = '';
+    let showApplyLink = true;
+
+    if (uni.applyFrom && new Date(uni.applyFrom) > now) {
+      const st = getStatus(uni.applyFrom, now);
+      dotClass = 'upcoming';
+      label = 'আবেদন শুরু:';
+      timerText = `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
+    } else if (uni.applyTo) {
+      const st = getStatus(uni.applyTo, now);
+      if (st.status === 'upcoming') {
+        dotClass = '';
+        label = 'আবেদন শেষ:';
+        timerText = `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
+      } else if (uni.feeTo && getStatus(uni.feeTo, now).status === 'upcoming') {
+        const fst = getStatus(uni.feeTo, now);
+        dotClass = '';
+        label = 'ফি জমা শেষ:';
+        timerText = `${toBnNum(fst.days)} দিন ${toBnNum(String(fst.hours).padStart(2, '0'))}:${toBnNum(String(fst.minutes).padStart(2, '0'))}:${toBnNum(String(fst.seconds).padStart(2, '0'))}`;
+      } else {
+        dotClass = 'closed';
+        label = 'আবেদনের সময় সমাপ্ত';
+        timerText = '';
+        showApplyLink = false;
+      }
+    }
+
+    const applyLinkHtml = (uni.applyUrl && showApplyLink)
+      ? `<a href="${uni.applyUrl}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini">আবেদন লিংক</a>`
+      : '';
+
+    bar.innerHTML = `
+      <div class="deadline-left">
+        <span class="deadline-dot ${dotClass}"></span>
+        <span>${label}</span>
+        ${timerText ? `<span class="deadline-timer-mono" id="headerDeadlineMono">${timerText}</span>` : ''}
+      </div>
+      ${applyLinkHtml}`;
+    bar.classList.add('visible');
+  }
+
+  /* Application List Menu */
+  const appListBackdrop = document.getElementById('appListBackdrop');
+  const appListBody = document.getElementById('appListBody');
+
+  function fmtTimeBn(dateStr) {
+    const d = new Date(dateStr);
+    const h = d.getHours();
+    const period = h < 5 ? 'রাত' : h < 12 ? 'সকাল' : h < 16 ? 'দুপুর' : h < 19 ? 'বিকাল' : 'রাত';
+    const h12 = h % 12 || 12;
+    return `${period} ${toBnNum(h12)}:${toBnNum(String(d.getMinutes()).padStart(2, '0'))}টা`;
+  }
+
+  function fmtCountdownBn(target, now) {
+    const st = getStatus(target, now);
+    if (st.status !== 'upcoming') return '';
+    return `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
+  }
+
+  function getAppListItems(now) {
+    const items = Object.keys(UNIVERSITIES).map(key => {
+      const uni = UNIVERSITIES[key];
+      let state = 'waiting';
+      let sortKey = Number.MAX_SAFE_INTEGER;
+      let target = null;
+      let prefix = '';
+      if (uni.applyFrom && new Date(uni.applyFrom) > now) {
+        state = 'upcoming';
+        sortKey = new Date(uni.applyFrom).getTime();
+        target = uni.applyFrom;
+        prefix = 'শুরু হতে বাকি';
+      } else if (uni.applyTo && new Date(uni.applyTo) > now) {
+        state = 'live';
+        sortKey = new Date(uni.applyTo).getTime();
+        target = uni.applyTo;
+        prefix = 'শেষ হতে বাকি';
+      } else if (uni.feeTo && new Date(uni.feeTo) > now) {
+        state = 'fee';
+        sortKey = new Date(uni.feeTo).getTime();
+        target = uni.feeTo;
+        prefix = 'ফি জমা শেষ হতে বাকি';
+      } else if (uni.applyTo) {
+        state = 'closed';
+        sortKey = -new Date(uni.applyTo).getTime();
+      }
+      return { key, uni, state, sortKey, target, prefix };
+    });
+    const groupOrder = { live: 0, fee: 0, upcoming: 1, waiting: 2, closed: 3 };
+    items.sort((a, b) => (groupOrder[a.state] - groupOrder[b.state]) || (a.sortKey - b.sortKey));
+    return items;
+  }
+
+  function updateAppListBadge(now) {
+    const badge = document.getElementById('appListCountBadge');
+    if (!badge) return;
+    const count = getAppListItems(now || new Date()).filter(it => it.state === 'live' || it.state === 'fee').length;
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  }
+
+  function renderAppList() {
+    const now = new Date();
+    updateAppListBadge(now);
+    const items = getAppListItems(now);
+    const groups = [
+      { states: ['live', 'fee'], label: 'চলমান আবেদন' },
+      { states: ['upcoming'], label: 'আসন্ন আবেদন' },
+      { states: ['waiting'], label: 'বিজ্ঞপ্তির অপেক্ষায়' },
+      { states: ['closed'], label: 'শেষ হয়ে গেছে' }
+    ];
+    const badgeText = { live: 'চলমান', fee: 'ফি চলমান', upcoming: 'আসন্ন', waiting: 'বিজ্ঞপ্তি বাকি', closed: 'শেষ' };
+    let html = '';
+    groups.forEach(g => {
+      const rows = items.filter(it => g.states.includes(it.state));
+      if (!rows.length) return;
+      html += `<div class="app-list-group-label">${g.label}</div>`;
+      rows.forEach(it => {
+        const uni = it.uni;
+        const datesText = uni.applyWindowText || 'বিজ্ঞপ্তিতে প্রকাশিত হবে';
+        let countHtml = '';
+        if (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming') {
+          const startText = it.state === 'upcoming' ? `শুরু: ${fmtFullDate(uni.applyFrom)}, ${fmtTimeBn(uni.applyFrom)} · ` : '';
+          countHtml = `<div class="app-list-count">${startText}${it.prefix}: <span data-cd-target="${it.target}" data-cd-prefix="">${fmtCountdownBn(it.target, now)}</span></div>`;
+        } else if (it.state === 'closed') {
+          countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(uni.applyTo)}, ${fmtTimeBn(uni.applyTo)}</div>`;
+        }
+        const showLink = uni.applyUrl && (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming');
+        const linkHtml = showLink
+          ? `<a href="${uni.applyUrl}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini app-list-link" data-app-link="1">আবেদন লিংক</a>`
+          : '';
+        html += `
+        <div class="app-list-row ${it.state === 'closed' ? 'expired' : ''} ${it.key === currentUni ? 'current' : ''}" data-app-key="${it.key}">
+          <div class="app-list-main">
+            <div class="app-list-name"><span class="app-list-short">${getUniShortName(it.key, uni)}</span><span class="app-list-full">${getUniFullName(uni)}</span></div>
+            <div class="app-list-dates">${datesText}</div>
+            ${countHtml}
+          </div>
+          <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
+          ${linkHtml}
+        </div>`;
+      });
+    });
+    appListBody.innerHTML = html;
+    appListBody.querySelectorAll('.app-list-row').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('[data-app-link]')) return;
+        const picked = row.getAttribute('data-app-key');
+        closeAppList();
+        if (picked && picked !== currentUni) {
+          currentUni = picked;
+          currentUnitId = null;
+          refresh(true);
+        }
+      });
+    });
+  }
+
+  function updateAppListCountdowns() {
+    if (!appListBackdrop.classList.contains('open')) return;
+    const now = new Date();
+    let needRerender = false;
+    appListBody.querySelectorAll('[data-cd-target]').forEach(el => {
+      const target = el.getAttribute('data-cd-target');
+      const text = fmtCountdownBn(target, now);
+      if (!text) { needRerender = true; return; }
+      el.textContent = text;
+    });
+    if (needRerender) {
+      const scrollTop = appListBody.scrollTop;
+      renderAppList();
+      appListBody.scrollTop = scrollTop;
+    }
+  }
+
+  function openAppList() {
+    renderAppList();
+    appListBackdrop.classList.add('open');
+  }
+
+  function closeAppList() {
+    appListBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('appListBtn').addEventListener('click', openAppList);
+  document.getElementById('appListCloseBtn').addEventListener('click', closeAppList);
+  appListBackdrop.addEventListener('click', (e) => {
+    if (e.target === appListBackdrop) closeAppList();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && appListBackdrop.classList.contains('open')) closeAppList();
+  });
+
+  /* Floating Info Modal (`i` icon click) */
+  let modalUnitId = null;
+  const modalBackdrop = document.getElementById('infoModalBackdrop');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+  function openInfoModal(unitId) {
+    const uni = UNIVERSITIES[currentUni];
+    modalUnitId = unitId || currentUnitId || uni.units[0].id;
+    renderInfoModalContent();
+    modalBackdrop.classList.add('open');
+  }
+
+  function closeInfoModal() {
+    modalBackdrop.classList.remove('open');
+  }
+
+  modalCloseBtn.addEventListener('click', closeInfoModal);
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) closeInfoModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeInfoModal();
+  });
+
+  document.getElementById('headerInfoBtn').addEventListener('click', () => {
+    openInfoModal(currentUnitId);
+  });
+
+  function getDeadlineLiveString(uni) {
+    const now = new Date();
+    if (uni.applyFrom && new Date(uni.applyFrom) > now) {
+      const s = getStatus(uni.applyFrom, now);
+      return { prefix: 'আবেদন শুরু হতে বাকি', text: `${toBnNum(s.days)} দিন ${toBnNum(s.hours)} ঘণ্টা ${toBnNum(s.minutes)} মিনিট ${toBnNum(s.seconds)} সেকেন্ড` };
+    }
+    if (uni.applyTo) {
+      const s = getStatus(uni.applyTo, now);
+      if (s.status === 'upcoming') {
+        return { prefix: 'আবেদন শেষ হতে বাকি', text: `${toBnNum(s.days)} দিন ${toBnNum(s.hours)} ঘণ্টা ${toBnNum(s.minutes)} মিনিট ${toBnNum(s.seconds)} সেকেন্ড` };
+      }
+      if (uni.feeTo) {
+        const fs = getStatus(uni.feeTo, now);
+        if (fs.status === 'upcoming') {
+          return { prefix: 'ফি জমা শেষ হতে বাকি', text: `${toBnNum(fs.days)} দিন ${toBnNum(fs.hours)} ঘণ্টা ${toBnNum(fs.minutes)} মিনিট ${toBnNum(fs.seconds)} সেকেন্ড` };
+        }
+      }
+      return { prefix: 'আবেদনের অবস্থা', text: 'আবেদনের সময় সমাপ্ত' };
+    }
+    return null;
+  }
+
+  function renderInfoModalContent() {
+    const uni = UNIVERSITIES[currentUni];
+    const unit = uni.units.find(u => u.id === modalUnitId) || uni.units[0];
+
+    document.getElementById('modalUniTitle').textContent = uni.name;
+    document.getElementById('modalUnitSub').textContent = unit.name;
+
+    const mLogo = document.getElementById('modalUniLogo');
+    if (mLogo) {
+      mLogo.style.display = 'none';
+      mLogo.src = uni.logo;
+      mLogo.alt = uni.name;
+    }
+
+    const unitTabsHtml = uni.units.length > 1
+      ? `<div class="modal-unit-tabs">
+          ${uni.units.map(u => `<button type="button" class="modal-unit-tab ${u.id === unit.id ? 'active' : ''}" data-uid="${u.id}">${u.code}</button>`).join('')}
+        </div>`
+      : '';
+
+    const dlLive = getDeadlineLiveString(uni);
+    const dlLiveHtml = dlLive
+      ? `<div class="modal-deadline-live">
+          <span>⏳ ${dlLive.prefix}</span>
+          <span class="modal-deadline-digits" id="modalDeadlineDigits">${dlLive.text}</span>
+        </div>`
+      : '';
+
+    const applyStartDisplay = uni.applyStartText || (uni.applyFrom ? fmtFullDate(uni.applyFrom) : (uni.applyWindowText || 'বিজ্ঞপ্তিতে প্রকাশিত হবে'));
+    const applyEndDisplay = uni.applyEndText || (uni.applyTo ? fmtFullDate(uni.applyTo) : 'বিজ্ঞপ্তিতে প্রকাশিত হবে');
+
+    const applyDatesGridHtml = (uni.applyFrom && uni.applyTo)
+      ? `<div class="modal-kv">
+           <span class="modal-k">আবেদন শুরু</span>
+           <div class="modal-v">${applyStartDisplay}</div>
+         </div>
+         <div class="modal-kv">
+           <span class="modal-k">আবেদন শেষ</span>
+           <div class="modal-v">${applyEndDisplay}</div>
+         </div>`
+      : `<div class="modal-kv full">
+           <span class="modal-k">আবেদনের সময়সীমা</span>
+           <div class="modal-v">${uni.applyWindowText || applyStartDisplay}</div>
+         </div>`;
+
+    const admitCardHtml = uni.admitCardText
+      ? `<div class="modal-kv full"><span class="modal-k">প্রবেশপত্র ও যোগ্য তালিকা</span><div class="modal-v">${uni.admitCardText}</div></div>`
+      : '';
+
+    const classStartHtml = uni.classStart
+      ? `<div class="modal-kv full"><span class="modal-k">ক্লাস শুরু</span><div class="modal-v">${fmtDate(uni.classStart)}, ${fmtYear(uni.classStart)}</div></div>`
+      : '';
+
+    const body = document.getElementById('modalBodyContent');
+    body.innerHTML = `
+      <div class="modal-section-box">
+        <div class="modal-sec-label">📝 আবেদনের তথ্য</div>
+        <div class="modal-info-grid">
+          ${applyDatesGridHtml}
+          ${admitCardHtml}
+          ${classStartHtml}
+        </div>
+        ${dlLiveHtml}
+        <div class="modal-links-row">
+          ${uni.applyUrl ? `<a href="${uni.applyUrl}" target="_blank" rel="noopener noreferrer" class="modal-action-link modal-action-primary">${SVG_EXT} আবেদন লিংক</a>` : ''}
+          ${uni.sourceUrl ? `<a href="${uni.sourceUrl}" target="_blank" rel="noopener noreferrer" class="modal-action-link modal-action-secondary">${SVG_EXT} ভর্তি বিজ্ঞপ্তি</a>` : ''}
+        </div>
+      </div>
+
+      <div class="modal-section-box">
+        <div class="modal-sec-label">🎯 ইউনিট ও পরীক্ষার বিবরণ</div>
+        ${unitTabsHtml}
+        <div class="modal-info-grid">
+          <div class="modal-kv">
+            <span class="modal-k">ইউনিট</span>
+            <div class="modal-v">${unit.name}</div>
+          </div>
+          <div class="modal-kv">
+            <span class="modal-k">আবেদন ফি</span>
+            <div class="modal-v" style="color:var(--accent-blue-light)">${unit.fee || 'বিজ্ঞপ্তিতে প্রকাশিত হবে'}</div>
+          </div>
+          <div class="modal-kv">
+            <span class="modal-k">পরীক্ষার তারিখ</span>
+            <div class="modal-v">${fmtDate(unit.date)}, ${fmtYear(unit.date)} (${fmtDay(unit.date)})</div>
+          </div>
+          <div class="modal-kv">
+            <span class="modal-k">পরীক্ষার সময়</span>
+            <div class="modal-v">${unit.time || 'সকাল ১০:০০টা'}</div>
+          </div>
+          <div class="modal-kv full">
+            <span class="modal-k">বিভাগ ও অনুষদ</span>
+            <div class="modal-v">${unit.sub}</div>
+          </div>
+          <div class="modal-kv full">
+            <span class="modal-k">মানবণ্টন ও কেন্দ্র</span>
+            <div class="modal-v">${unit.method || 'MCQ পদ্ধতি'}</div>
+          </div>
+        </div>
+      </div>
+
+      ${uni.examNote ? `
+      <div class="modal-section-box">
+        <div class="modal-sec-label">ℹ️ নির্দেশনা ও নোট</div>
+        <div class="modal-note-text">${uni.examNote}</div>
+      </div>` : ''}
+    `;
+
+    body.querySelectorAll('.modal-unit-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalUnitId = btn.getAttribute('data-uid');
+        renderInfoModalContent();
+      });
+    });
+  }
+
+  function renderUnits() {
+    const units = UNIVERSITIES[currentUni].units;
+    const now = new Date();
+
+    document.getElementById('listTitle').innerHTML = `${SVG_BOOK} সকল ইউনিট (${toBnNum(units.length)})`;
+
+    const grid = document.getElementById('unitsGrid');
+    grid.innerHTML = units.map(u => {
+      const s = getStatus(u.date, now);
+      const passed = s.status === 'passed';
+      const selected = u.id === currentUnitId;
+
+      const badge = passed
+        ? `<span class="badge badge-done">সম্পন্ন</span>`
+        : `<span class="badge badge-upcoming">আসন্ন</span>`;
+
+      const checkIcon = selected
+        ? `<span class="selected-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
+        : '';
+
+      const feeBadge = (u.fee && u.fee.startsWith('৳'))
+        ? `<span class="fee-mini-tag">${u.fee.split(' ')[0]}</span>`
+        : '';
+
+      return `
+        <div class="unit-card ${selected ? 'selected' : ''} ${passed ? 'passed' : ''}" data-id="${u.id}">
+          <div class="card-top">
+            <div>
+              <div class="unit-name">${u.name}</div>
+              <div class="unit-sub">${u.sub}</div>
+            </div>
+            <div class="badge-row">
+              ${checkIcon}
+              ${badge}
+              <button type="button" class="unit-info-btn" data-info-id="${u.id}" title="বিস্তারিত তথ্য ও আবেদন লিংক" aria-label="বিস্তারিত তথ্য">
+                ${SVG_INFO}
+              </button>
+            </div>
+          </div>
+          <div class="date-pill">
+            <span class="date-pill-left">${SVG_CAL} ${fmtDate(u.date)}, ${fmtYear(u.date)} • ${fmtDay(u.date)}</span>
+            ${feeBadge}
+          </div>
+        </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.unit-card').forEach(card => {
+      card.addEventListener('click', () => {
+        currentUnitId = card.getAttribute('data-id');
+        saveState();
+        renderUnits();
+        renderHero(true);
+      });
+    });
+
+    grid.querySelectorAll('.unit-info-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const uid = btn.getAttribute('data-info-id');
+        openInfoModal(uid);
+      });
+    });
+  }
+
+  function renderHero(force) {
+    const units = UNIVERSITIES[currentUni].units;
+    const unit = units.find(u => u.id === currentUnitId);
+    const nec = document.getElementById('nextUnitContent');
+    const now = new Date();
+    const s = getStatus(unit.date, now);
+
+    if (s.status === 'passed') {
+      nec.innerHTML = `
+        <div class="finished-state">
+          <div class="finished-icon">🎓</div>
+          <div class="finished-title">${unit.name} সম্পন্ন হয়েছে</div>
+          <div class="finished-sub">${UNIVERSITIES[currentUni].name}</div>
+        </div>`;
+      return;
+    }
+
+    const existingTitle = nec.querySelector('.exam-title');
+    if (!force && existingTitle && existingTitle.textContent === unit.name) {
+      const spans = nec.querySelectorAll('.countdown-value');
+      const vals = [s.days, s.hours, s.minutes, s.seconds];
+      vals.forEach((v, i) => {
+        const t = toBnNum(String(v).padStart(2, '0'));
+        if (spans[i] && spans[i].textContent !== t) spans[i].textContent = t;
+      });
+      return;
+    }
+
+    const md = monthsAndDays(now, new Date(unit.date));
+    const vals = [s.days, s.hours, s.minutes, s.seconds];
+    const labels = ['দিন', 'ঘণ্টা', 'মিনিট', 'সেকেন্ড'];
+    const boxes = vals.map((v, i) => `
+        <div class="countdown-box">
+          <span class="countdown-value">${toBnNum(String(v).padStart(2, '0'))}</span>
+          <span class="countdown-label">${labels[i]}</span>
+        </div>`).join('');
+
+    const approxText = md.months > 0
+      ? `<b>${toBnNum(md.months)}</b> মাস <b>${toBnNum(md.days)}</b> দিন বাকি`
+      : `<b>${toBnNum(md.days)}</b> দিন বাকি`;
+
+    const installHtml = (!insideNativeApp && installApkUrl)
+      ? `<a class="install-pill" href="${installApkUrl}" target="_blank" rel="noopener noreferrer">${SVG_DOWNLOAD} Install App</a>`
+      : '';
+
+    nec.innerHTML = `
+      <div class="exam-title-row">
+        <div class="exam-title">${unit.name}</div>
+      </div>
+      <div class="exam-date-line">${SVG_CAL13} ${fmtDate(unit.date)}, ${fmtYear(unit.date)} • ${fmtDay(unit.date)}</div>
+      <div class="countdown-grid">${boxes}</div>
+      <div class="bottom-row">
+        <div class="approx-pill">${SVG_HOURGLASS} ${approxText}</div>
+        ${installHtml}
+      </div>`;
+  }
+
+  function saveState() {
+    safeSetStorage('vc_uni', currentUni);
+    safeSetStorage('vc_unit_' + currentUni, currentUnitId);
+    updateURL();
+    notifyNativeWidget();
+  }
+
+  function notifyNativeWidget() {
+    if (!insideNativeApp || !Android.saveSelection) return;
+    const uni = UNIVERSITIES[currentUni];
+    const unit = uni.units.find(u => u.id === currentUnitId);
+    if (!unit) return;
+    const mode = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const payload = {
+      uniName: uni.name,
+      uniLogo: new URL(uni.logo, location.href).href,
+      campusBg: uni.campusBg ? new URL(uni.campusBg, location.href).href : '',
+      unitName: unit.name,
+      unitSub: unit.sub,
+      examDateIso: unit.date,
+      applyFromIso: uni.applyFrom || '',
+      applyToIso: uni.applyTo || '',
+      examNote: uni.examNote || '',
+      theme: uni.theme[mode]
+    };
+    try {
+      Android.saveSelection(JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function refresh(force) {
+    ensureValidUnit();
+    if (force) {
+      populateUniSelect();
+      applyTheme();
+      applyCampusBackground();
+      renderUnits();
+      saveState();
+    }
+    renderDeadlineBar();
+    updateAppListBadge();
+    updateAppListCountdowns();
+    renderHero(force !== false);
+    if (modalBackdrop.classList.contains('open')) {
+      const dlDigits = document.getElementById('modalDeadlineDigits');
+      if (dlDigits) {
+        const dl = getDeadlineLiveString(UNIVERSITIES[currentUni]);
+        if (dl) dlDigits.textContent = dl.text;
+      }
+    }
+  }
+
+  const darkToggle = document.getElementById('darkToggle');
+  const savedTheme = safeGetStorage('vc_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('toggleLabel').textContent = savedTheme === 'dark' ? 'ডার্ক মোড' : 'লাইট মোড';
+  document.getElementById('theme-meta').setAttribute('content', savedTheme === 'dark' ? '#060b19' : '#e8f0fe');
+
+  darkToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const t = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    safeSetStorage('vc_theme', t);
+    document.getElementById('theme-meta').setAttribute('content', t === 'dark' ? '#060b19' : '#e8f0fe');
+    document.getElementById('toggleLabel').textContent = t === 'dark' ? 'ডার্ক মোড' : 'লাইট মোড';
+    applyTheme();
+    notifyNativeWidget();
+  });
+
+  /* Real-Time Visitor Alert & Daily Midnight Stats Trigger (Web + Native Android WebView) */
+  function notifyVisitorEntry() {
+    try {
+      const sourceType = insideNativeApp ? 'Android Native WebView App' : 'Web Browser';
+      const payload = {
+        source: sourceType,
+        uni: currentUni,
+        path: location.pathname + location.hash,
+        ua: navigator.userAgent || '',
+        screen: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0),
+        referrer: document.referrer || '',
+        tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || '')
+      };
+      fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  refresh(true);
+  notifyVisitorEntry();
+  setInterval(() => refresh(false), 1000);
+</script>
+</body>
+</html>
