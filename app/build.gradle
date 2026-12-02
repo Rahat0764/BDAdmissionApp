@@ -6,13 +6,14 @@ def releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 def releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 
 android {
-    compileSdkVersion 34
-    buildToolsVersion "34.0.0"
+    namespace "com.rahat.bdadmission"
+    compileSdkVersion 36
+    buildToolsVersion "36.0.0"
 
     defaultConfig {
         applicationId "com.rahat.bdadmission.v2"
-        minSdkVersion 24
-        targetSdkVersion 34
+        minSdkVersion 29
+        targetSdkVersion 36
         versionCode 3
         versionName "2.0.0"
     }
