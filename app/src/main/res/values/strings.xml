@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BD Admission</string>
+    <string name="widget_name">BD Admission Countdown</string>
+    <string name="widget_description">Admission exam countdown with university logo and campus background</string>
 </resources>
