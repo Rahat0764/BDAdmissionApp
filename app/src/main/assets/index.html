@@ -1288,6 +1288,25 @@
     color: var(--text-secondary);
     line-height: 1.6;
   }
+
+  /* Glassmorphism polish */
+  .app-wrapper { border-color: rgba(255, 255, 255, 0.18); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+  .header-section { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px rgba(0, 0, 0, 0.22); }
+  .countdown-box, .unit-card, .modal-section-box, .modal-kv, .app-list-row {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 34px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+  .unit-card.selected { border-color: rgba(255, 255, 255, 0.34); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 42px rgba(0, 0, 0, 0.3); }
+  .info-modal-card { border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+  .dropdown-trigger, .search-input, .header-icon-btn { border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+  [data-theme="light"] .countdown-box, [data-theme="light"] .unit-card, [data-theme="light"] .modal-section-box, [data-theme="light"] .modal-kv, [data-theme="light"] .app-list-row {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 34px rgba(15, 23, 42, 0.1);
+  }
 </style>
 </head>
 <body>
@@ -1564,7 +1583,7 @@
       name: "কুমিল্লা বিশ্ববিদ্যালয় (CoU)",
       searchTerms: "কুমিল্লা বিশ্ববিদ্যালয় কুমিল্লা ইউনিভার্সিটি কুবি Comilla University Cumilla University CoU COU",
       logo: "assets/logo/cou.png",
-      campusBg: "assets/background/cou.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#7c2d12', headerTo: '#0f172a', accent: '#f59e0b', accentLight: '#fbbf24', glow: 'rgba(245,158,11,0.16)' },
         light: { headerFrom: '#9a3412', headerTo: '#7c2d12', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.1)' }
@@ -1605,7 +1624,7 @@
       name: "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (BUET)",
       searchTerms: "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় বুয়েট ইঞ্জিনিয়ারিং Bangladesh University of Engineering and Technology BUET",
       logo: "assets/logo/buet.png",
-      campusBg: "assets/background/buet.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#590d0d', headerTo: '#0f172a', accent: '#ef4444', accentLight: '#f87171', glow: 'rgba(239,68,68,0.16)' },
         light: { headerFrom: '#991b1b', headerTo: '#590d0d', accent: '#dc2626', accentLight: '#ef4444', glow: 'rgba(220,38,38,0.1)' }
@@ -1625,7 +1644,7 @@
       name: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (JU)",
       searchTerms: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় জাহাঙ্গীরনগর ইউনিভার্সিটি জাবি Jahangirnagar University JU",
       logo: "assets/logo/ju.png",
-      campusBg: "assets/background/ju.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#3b0764', headerTo: '#0f172a', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
         light: { headerFrom: '#581c87', headerTo: '#3b0764', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
@@ -1650,7 +1669,7 @@
       name: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST)",
       searchTerms: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় শাবিপ্রবি সাস্ট সিলেট ইউনিভার্সিটি Shahjalal University of Science and Technology SUST",
       logo: "assets/logo/sust.png",
-      campusBg: "assets/background/sust.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#115e59', headerTo: '#0f172a', accent: '#f59e0b', accentLight: '#fbbf24', glow: 'rgba(245,158,11,0.16)' },
         light: { headerFrom: '#0f766e', headerTo: '#115e59', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.1)' }
@@ -1668,7 +1687,7 @@
       name: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)",
       searchTerms: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস বিইউপি আর্মড ফোর্সেস মিরপুর ক্যান্টনমেন্ট Bangladesh University of Professionals BUP FASS FST FET FMS FSSS FBS BBA",
       logo: "assets/logo/bup.png",
-      campusBg: "assets/background/bup.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#14532d', headerTo: '#0f172a', accent: '#10b981', accentLight: '#34d399', glow: 'rgba(16,185,129,0.2)' },
         light: { headerFrom: '#166534', headerTo: '#14532d', accent: '#059669', accentLight: '#10b981', glow: 'rgba(5,150,105,0.14)' }
@@ -1715,7 +1734,7 @@
       name: "অ্যাভিয়েশন অ্যান্ড অ্যারোস্পেস বিশ্ববিদ্যালয় (AAUB)",
       searchTerms: "অ্যাভিয়েশন অ্যান্ড অ্যারোস্পেস বিশ্ববিদ্যালয় এভিয়েশন ইউনিভার্সিটি এইউবি লালমনিরহাট Aviation and Aerospace University Bangladesh AAUB BSMRAAU",
       logo: "assets/logo/aaub.png",
-      campusBg: "assets/background/aaub.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#0369a1', headerTo: '#0f172a', accent: '#38bdf8', accentLight: '#7dd3fc', glow: 'rgba(56,189,248,0.16)' },
         light: { headerFrom: '#0284c7', headerTo: '#0369a1', accent: '#0284c7', accentLight: '#38bdf8', glow: 'rgba(2,132,199,0.1)' }
@@ -1732,7 +1751,7 @@
       name: "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় (BUTEX)",
       searchTerms: "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় বুটেক্স টেক্সটাইল ইউনিভার্সিটি Bangladesh University of Textiles BUTEX",
       logo: "assets/logo/butex.png",
-      campusBg: "assets/background/butex.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#6a0a0a', headerTo: '#0f172a', accent: '#ef4444', accentLight: '#f87171', glow: 'rgba(239,68,68,0.16)' },
         light: { headerFrom: '#991b1b', headerTo: '#6a0a0a', accent: '#dc2626', accentLight: '#ef4444', glow: 'rgba(220,38,38,0.1)' }
@@ -1751,7 +1770,7 @@
       name: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU)",
       searchTerms: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় হাবিপ্রবি দিনাজপুর ইউনিভার্সিটি Hajee Mohammad Danesh Science and Technology University HSTU",
       logo: "assets/logo/hstu.png",
-      campusBg: "assets/background/hstu.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#0e7490', headerTo: '#0f172a', accent: '#22c55e', accentLight: '#4ade80', glow: 'rgba(34,197,94,0.16)' },
         light: { headerFrom: '#0891b2', headerTo: '#0e7490', accent: '#16a34a', accentLight: '#22c55e', glow: 'rgba(22,163,74,0.1)' }
@@ -1771,7 +1790,7 @@
       name: "বাংলাদেশ মেরিটাইম বিশ্ববিদ্যালয় (BMU)",
       searchTerms: "বাংলাদেশ মেরিটাইম বিশ্ববিদ্যালয় মেরিটাইম ইউনিভার্সিটি বিএমইউ Bangladesh Maritime University BMU BSMRMU",
       logo: "assets/logo/bmu.png",
-      campusBg: "assets/background/bmu.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#1e3a5f', headerTo: '#091526', accent: '#06b6d4', accentLight: '#22d3ee', glow: 'rgba(6,182,212,0.16)' },
         light: { headerFrom: '#0284c7', headerTo: '#1e3a5f', accent: '#0891b2', accentLight: '#06b6d4', glow: 'rgba(8,145,178,0.1)' }
@@ -1794,7 +1813,7 @@
       name: "জিএসটি গুচ্ছ ভর্তি পরীক্ষা (GST)",
       searchTerms: "জিএসটি গুচ্ছ গুচ্ছ ভর্তি পরীক্ষা সাধারণ ও প্রযুক্তি গুচ্ছ GST Cluster Admission IU MBSTU PSTU NSTU JKKNIU JUST PUST BRUR",
       logo: "assets/logo/gst.png",
-      campusBg: "assets/background/gst.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#312e81', headerTo: '#0f172a', accent: '#818cf8', accentLight: '#a5b4fc', glow: 'rgba(129,140,248,0.16)' },
         light: { headerFrom: '#4338ca', headerTo: '#312e81', accent: '#4f46e5', accentLight: '#6366f1', glow: 'rgba(79,70,229,0.1)' }
@@ -1816,7 +1835,7 @@
       name: "কৃষি গুচ্ছ (ACAS)",
       searchTerms: "কৃষি গুচ্ছ কৃষি বিশ্ববিদ্যালয় শেরেবাংলা কৃষি বাকৃবি শেকৃবি Agriculture Cluster ACAS BAU SAU GAU CVASU",
       logo: "assets/logo/acas.png",
-      campusBg: "assets/background/acas.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#064e3b', headerTo: '#0f172a', accent: '#10b981', accentLight: '#34d399', glow: 'rgba(16,185,129,0.16)' },
         light: { headerFrom: '#047857', headerTo: '#064e3b', accent: '#059669', accentLight: '#10b981', glow: 'rgba(5,150,105,0.1)' }
@@ -1835,7 +1854,7 @@
       name: "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (RUET)",
       searchTerms: "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় রুয়েট রাজশাহী ইঞ্জিনিয়ারিং Rajshahi University of Engineering and Technology RUET",
       logo: "assets/logo/ruet.png",
-      campusBg: "assets/background/ruet.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#1e3a8a', headerTo: '#064e3b', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
         light: { headerFrom: '#1d4ed8', headerTo: '#047857', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
@@ -1854,7 +1873,7 @@
       name: "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (CUET)",
       searchTerms: "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় চুয়েট চট্টগ্রাম ইঞ্জিনিয়ারিং Chittagong University of Engineering and Technology CUET",
       logo: "assets/logo/cuet.png",
-      campusBg: "assets/background/cuet.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#1e3a8a', headerTo: '#0f172a', accent: '#d97706', accentLight: '#f59e0b', glow: 'rgba(217,119,6,0.16)' },
         light: { headerFrom: '#1d4ed8', headerTo: '#1e3a8a', accent: '#b45309', accentLight: '#d97706', glow: 'rgba(180,83,9,0.1)' }
@@ -1871,7 +1890,7 @@
       name: "মেডিকেল ও ডেন্টাল (MBBS & BDS)",
       searchTerms: "মেডিকেল ভর্তি পরীক্ষা ডেন্টাল ভর্তি পরীক্ষা এমবিবিএস বিডিএস ঢাকা মেডিকেল Medical Admission Dental Admission MBBS BDS DGME DMC",
       logo: "assets/logo/med.png",
-      campusBg: "assets/background/med.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#0f4c5c', headerTo: '#0f172a', accent: '#14b8a6', accentLight: '#2dd4bf', glow: 'rgba(20,184,166,0.16)' },
         light: { headerFrom: '#0f766e', headerTo: '#0f4c5c', accent: '#0d9488', accentLight: '#14b8a6', glow: 'rgba(13,148,136,0.1)' }
@@ -1891,7 +1910,7 @@
       name: "আর্মড ফোর্সেস ও আর্মি-নেভি মেডিকেল (AFMC)",
       searchTerms: "আর্মড ফোর্সেস মেডিকেল কলেজ এএফএমসি আর্মি মেডিকেল কলেজ নেভি মেডিকেল কলেজ সেনাবাহিনী মেডিকেল Armed Forces Medical College AFMC Army Medical College AMC Navy Medical College",
       logo: "assets/logo/afmc.png",
-      campusBg: "assets/background/med.webp",
+      campusBg: "",
       theme: {
         dark:  { headerFrom: '#14532d', headerTo: '#0f172a', accent: '#eab308', accentLight: '#fde047', glow: 'rgba(234,179,8,0.16)' },
         light: { headerFrom: '#15803d', headerTo: '#14532d', accent: '#ca8a04', accentLight: '#eab308', glow: 'rgba(202,138,4,0.1)' }
@@ -1908,7 +1927,7 @@
     }
   };
 
-  const APP_VERSION = 'v20';
+  const APP_VERSION = 'v21';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2116,9 +2135,16 @@
       el.style.backgroundImage = '';
       return;
     }
+    el.style.opacity = '0';
+    el.style.backgroundImage = '';
     const img = new Image();
     img.onload = function () {
       if (token !== campusBgToken) return;
+      if (!img.naturalWidth) {
+        el.style.opacity = '0';
+        el.style.backgroundImage = '';
+        return;
+      }
       el.style.backgroundImage = `url('${uni.campusBg}')`;
       el.style.opacity = '0.42';
     };
