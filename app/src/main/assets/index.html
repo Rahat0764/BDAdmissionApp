@@ -14,9 +14,9 @@
 <style>
   :root {
     --bg-primary: #060b19;
-    --bg-secondary: rgba(15, 23, 42, 0.56);
-    --bg-card: rgba(30, 41, 59, 0.45);
-    --bg-card-hover: rgba(51, 65, 85, 0.55);
+    --bg-secondary: rgba(15, 23, 42, 0.38);
+    --bg-card: rgba(255, 255, 255, 0.08);
+    --bg-card-hover: rgba(255, 255, 255, 0.14);
     --border-color: rgba(255, 255, 255, 0.12);
     --border-highlight: rgba(255, 255, 255, 0.22);
     --text-primary: #f8fafc;
@@ -204,7 +204,7 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: saturate(.75) brightness(.45) contrast(1.08);
+    filter: saturate(.95) brightness(.62) contrast(1.05);
     opacity: 0;
     transition: opacity .5s ease;
     pointer-events: none;
@@ -1307,6 +1307,22 @@
     border-color: rgba(255, 255, 255, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 34px rgba(15, 23, 42, 0.1);
   }
+
+  /* Widget-style glass */
+  .ambient-orb { opacity: 0.7; }
+  .countdown-box {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 30px rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  }
+  .unit-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  .list-section { background: transparent !important; }
+  .deadline-pill, .months-pill, .exam-pill { backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); }
 </style>
 </head>
 <body>
@@ -1927,7 +1943,7 @@
     }
   };
 
-  const APP_VERSION = 'v21';
+  const APP_VERSION = 'v22';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2146,7 +2162,7 @@
         return;
       }
       el.style.backgroundImage = `url('${uni.campusBg}')`;
-      el.style.opacity = '0.42';
+      el.style.opacity = '0.58';
     };
     img.onerror = function () {
       if (token !== campusBgToken) return;
